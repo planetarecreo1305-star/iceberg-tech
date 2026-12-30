@@ -268,9 +268,9 @@ h2{font-weight:600;letter-spacing:-.032em}
 /* Inmersión: la punta arriba, todo lo demás debajo del agua */
 :root{--serif:"Bricolage Grotesque",var(--f)}
 h2,.ficha-servicio h3,.manifiesto p{font-family:var(--serif);font-weight:500;letter-spacing:-.012em}
-.inmersion{height:295vh;position:relative}
+.inmersion{height:267vh;position:relative}
 .escenario{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#dfe9ed}
-.mundo{position:absolute;inset:0 0 auto;height:216vh;will-change:transform}
+.mundo{position:absolute;inset:0 0 auto;height:188vh;will-change:transform}
 .cielo{position:absolute;inset:0 0 auto;height:64vh;background:linear-gradient(#cfdde3,#eef4f5 75%,#f8fbfb)}
 .mar{position:absolute;inset:64vh 0 0;background:linear-gradient(#1a6f86,#0a3a52 18%,#052033 48%,#020a12 85%)}
 .mar::before{content:"";position:absolute;inset:0 0 40%;background:repeating-linear-gradient(104deg,transparent 0 9vw,rgba(190,244,255,.09) 11vw,transparent 14vw 21vw);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);animation:rayos 14s ease-in-out infinite alternate}
@@ -701,7 +701,7 @@ div.vista.panel{justify-content:flex-start;padding-top:14cqw;background:#eef0f6;
 html.con-video{overflow:hidden}
 
 /* Los cuatro pasos bajo el agua: solo letras, en zigzag */
-.hondo.camino{top:104vh;height:90vh;z-index:4;left:clamp(18px,7vw,120px);right:clamp(18px,7vw,120px);max-width:940px;margin-inline:auto;display:flex;flex-direction:column;justify-content:space-between}
+.hondo.camino{top:76vh;height:90vh;z-index:4;left:clamp(18px,7vw,120px);right:clamp(18px,7vw,120px);max-width:940px;margin-inline:auto;display:flex;flex-direction:column;justify-content:space-between}
 .camino h2{font-size:clamp(1.55rem,min(3.8vw,5.2vh),3.2rem);max-width:22ch}
 .paso-agua{align-self:flex-start;width:min(62%,400px);text-shadow:0 2px 14px rgba(2,14,28,.85)}
 .paso-agua:nth-of-type(even){align-self:flex-end;text-align:right}
@@ -830,6 +830,14 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .bajada h3{backdrop-filter:none;-webkit-backdrop-filter:none}
   nav,.cristal{backdrop-filter:blur(8px) !important;-webkit-backdrop-filter:blur(8px) !important}
 }
+
+/* Fuera del agua, sobre la punta, se ven completos */
+.bicho.fuera-agua{opacity:1;z-index:6}
+.rotulo{z-index:7}
+.bicho.fuera-agua.oculto{opacity:0}
+
+.inmersion .camino h2{transition:opacity .35s}
+.inmersion.arriba .camino h2,.inmersion.arriba .paso-agua{opacity:0 !important}
 </style>
 </head>
 <body>
@@ -1320,7 +1328,7 @@ if (!quieto) {
   const elegirPaso = () => {
     const caja = inm.getBoundingClientRect(), avance = -caja.top / (inm.offsetHeight - innerHeight);
     const pasos = [...mundo.querySelectorAll(".paso-agua")];
-    const i = avance < .28 || caja.bottom < innerHeight * .6 ? -1 : Math.min(3, Math.floor((avance - .28) / .16));
+    const i = avance < .16 || caja.bottom < innerHeight * .6 ? -1 : Math.min(3, Math.floor((avance - .16) / .18));
     pasos.forEach((p, n) => p.classList.toggle("guia", n === i));
     return i < 0 ? null : { p:pasos[i], i };
   };
@@ -1336,6 +1344,61 @@ if (!quieto) {
     const chico = m.width <= 820, cola = -(pingu.meta || 1);
     return { x:Math.min(m.width - 62, Math.max(62, pingu.x + cola * (chico ? 82 : 150))) + Math.sin(t * 3.4) * 14,
              y:pingu.y + (chico ? 58 : 18) + Math.sin(t * 2.8) * 8 };
+  };
+  // Arriba esperan en la punta, junto al celular; al bajar se tira el pingüino y el oso salta tras él
+  let celular = null;
+  const percha = (m) => {
+    const tel = mundo.querySelector(".tel");
+    if (!celular || !tel.classList.contains("fuera")) {
+      const r = tel.getBoundingClientRect();
+      celular = { izq:r.left - m.left, der:r.right - m.left, abajo:r.bottom - m.top };
+    }
+    const chico = m.width <= 820, x = el => Math.min(m.width - 58, Math.max(58, el));
+    return { pingu:{ x:x(celular.izq - (chico ? 36 : 56)), y:celular.abajo - 34 },
+             oso:{ x:x(celular.der + (chico ? 52 : 92)), y:celular.abajo - 46 } };
+  };
+  const salpicar = (x, y) => {
+    for (let i = 0; i < 10; i++) {
+      const b = document.createElement("span"), d = 5 + i % 4 * 3;
+      b.className = "estela"; b.style.cssText = `left:${x + (i - 4.5) * 9}px;top:${y - i % 3 * 14}px;width:${d}px;height:${d}px`;
+      mundo.querySelector(".hielo-svg").before(b); b.addEventListener("animationend", () => b.remove());
+    }
+  };
+  const pintar = (el, m, ancho) => {
+    el.style.transform = `translate(${el.x}px,${el.y}px) scaleX(${ancho}) rotate(${el.ang}deg)`;
+    const mitad = el.rotulo.offsetWidth / 2 + 8, bajo = el.firstElementChild.clientHeight * .5 + 6;
+    el.rotulo.style.transform = `translate(${Math.min(m.width - mitad, Math.max(mitad, el.x))}px,${el.y + (el === oso ? -bajo - 22 : bajo)}px)`;
+  };
+  // devuelve true mientras el animal está en la punta o en el aire
+  const enLaPunta = (el, t, m, abajo, ahora) => {
+    const base = percha(m)[el === oso ? "oso" : "pingu"];
+    if (!abajo) el.salto = null;
+    else if (el.salto === undefined || el.salto === null) el.salto = ahora + (el === oso ? 750 : 0);
+    const k = el.salto === null ? -1 : (ahora - el.salto) / 1100;
+    el.classList.toggle("fuera-agua", k < .72);
+    if (k >= 1) return false;
+    esconder(el, false); el.llego = false;
+    const quietoAhi = el === oso ? 0 : -58;
+    if (k < 0) {
+      const x = base.x, y = base.y + Math.sin(t * 2.4 + (el === oso ? 2 : 0)) * 3;
+      const v = el.x === undefined ? 1 : .14;
+      el.x = (el.x ?? x) + (x - (el.x ?? x)) * v; el.y = (el.y ?? y) + (y - (el.y ?? y)) * v;
+      el.ang = (el.ang ?? quietoAhi) + (quietoAhi - (el.ang ?? quietoAhi)) * .12;
+      el.sx = el.sx === undefined ? -1 : el.sx + (-1 - el.sx) * .2; el.meta = -1; el.mojado = false;
+    } else {
+      const chico = m.width <= 820, agua = inm.querySelector(".escenario").clientHeight * .64;
+      const fin = { x:Math.max(62, base.x - (chico ? (el === oso ? 150 : 60) : (el === oso ? 300 : 170))), y:agua + 120 };
+      const medio = { x:(base.x + fin.x) / 2, y:base.y - (chico ? 110 : 170) };
+      const q = 1 - k;
+      el.x = q * q * base.x + 2 * q * k * medio.x + k * k * fin.x;
+      el.y = q * q * base.y + 2 * q * k * medio.y + k * k * fin.y;
+      // de cabeza: la nariz sigue la curva del salto
+      const dx = 2 * q * (medio.x - base.x) + 2 * k * (fin.x - medio.x), dy = 2 * q * (medio.y - base.y) + 2 * k * (fin.y - medio.y);
+      el.ang = Math.max(-60, Math.min(70, Math.atan2(dy, Math.abs(dx) + 1) * 57)); el.sx = -1; el.meta = -1;
+      if (!el.mojado && dy > 0 && el.y > agua) { el.mojado = true; salpicar(el.x, agua); }
+    }
+    pintar(el, m, Math.sign(el.sx || -1) * Math.max(.22, Math.abs(el.sx)));
+    return true;
   };
   const mover = (el, t, m) => {
     // avanza a impulsos: acelera con la brazada y luego planea
@@ -1376,7 +1439,10 @@ if (!quieto) {
     const m = mundo.getBoundingClientRect();
     guiado = elegirPaso();
     if ((guiado?.p ?? null) !== pasoActual) { pasoActual = guiado?.p ?? null; pingu.llego = oso.llego = false; }
-    mover(pingu, reloj, m); mover(oso, reloj - 1.15 - Math.sin(reloj * .7) * .35, m);
+    const caja = inm.getBoundingClientRect(), avance = -caja.top / (inm.offsetHeight - innerHeight);
+    const abajo = avance > (pingu.salto == null ? .06 : .035);
+    if (!enLaPunta(pingu, reloj, m, abajo, ahora)) mover(pingu, reloj, m);
+    if (!enLaPunta(oso, reloj, m, abajo, ahora)) mover(oso, reloj - 1.15 - Math.sin(reloj * .7) * .35, m);
   };
   requestAnimationFrame(correr);
   [pingu, oso].forEach(el => el.addEventListener("click", () => {
@@ -1787,6 +1853,13 @@ addEventListener("pointermove", e => {
     v.play().catch(() => {});
   }, { rootMargin:"200px" }).observe(v));
   document.querySelectorAll("main img").forEach(i => { i.decoding = "async"; if (!i.closest(".movil")) i.loading = "lazy"; });
+}
+
+// Arriba solo se lee la frase del oso; al empezar a bajar aparece el título de los pasos
+{
+  const cab = document.getElementById("inicio");
+  const ver = () => cab.classList.toggle("arriba", scrollY < 30);
+  addEventListener("scroll", ver, { passive:true }); ver();
 }
 </script>
 </body>
