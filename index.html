@@ -677,6 +677,14 @@ div.vista.panel{justify-content:flex-start;padding-top:14cqw;background:#eef0f6;
 #sistema .sosten p{color:#4a626e}
 #sistema .cierre-cita p{color:#06131d}
 @media (max-width:820px){.proceso-negocio{grid-template-columns:1fr;justify-items:center;gap:30px;margin-bottom:70px}}
+
+/* Gestos de imagen, al estilo de una ficha de producto */
+.asienta{scale:var(--acerca,1)}
+.rejilla .foto.asienta{transform-origin:50% 0}
+.gesto{transition:translate .45s cubic-bezier(.3,1.6,.5,1),filter .45s,rotate .45s cubic-bezier(.3,1.6,.5,1)}
+@media (hover:hover){.gesto:hover{translate:0 -8px;filter:brightness(1.06) drop-shadow(0 22px 26px rgba(0,15,30,.28))}}
+.gesto.apretado{scale:calc(var(--acerca,1) * .96);transition:scale .15s ease-out}
+.pantalla-negocio{touch-action:pan-y;cursor:grab}
 </style>
 </head>
 <body>
@@ -1559,6 +1567,50 @@ if (!quieto) {
     document.body.append(o); setTimeout(() => o.remove(), 600);
     e.target.closest?.("h1, h2, h3")?.querySelectorAll(".tl, .let").forEach((l, i) => l.animate([{ translate:"0 0" }, { translate:"0 -.22em" }, { translate:"0 0" }], { duration:420, delay:i * 18, easing:"ease-out" }));
   }, { passive:true });
+}
+
+// Imágenes: se asientan al entrar en pantalla, ceden al tocarlas y se deslizan
+if (!quieto) {
+  const marcos = [...document.querySelectorAll(".pantalla-negocio, .movil, .losa, .rejilla .foto")];
+  marcos.forEach(m => m.classList.add("asienta"));
+  let cola = false;
+  const asentar = () => {
+    cola = false;
+    const alto = innerHeight;
+    marcos.forEach(m => {
+      const r = m.getBoundingClientRect(); if (!r.height || r.bottom < -100 || r.top > alto + 100) return;
+      const k = Math.min(1, Math.max(0, (alto - r.top) / (alto * .55))), suave = 1 - (1 - k) ** 3;
+      // las fotos de las tarjetas empiezan acercadas; los celulares, un poco lejos
+      m.style.setProperty("--acerca", m.classList.contains("foto") ? 1.18 - .18 * suave : .86 + .14 * suave);
+    });
+  };
+  const pedir = () => { if (!cola) { cola = true; requestAnimationFrame(asentar); } };
+  addEventListener("scroll", pedir, { passive:true });
+  addEventListener("resize", pedir);
+  addEventListener("click", () => setTimeout(pedir, 60));
+  asentar();
+
+  document.querySelectorAll(".pantalla-negocio, .movil, .losa").forEach(m => {
+    m.classList.add("gesto");
+    m.addEventListener("pointerdown", () => m.classList.add("apretado"));
+    ["pointerup", "pointerleave", "pointercancel"].forEach(t => m.addEventListener(t, () => m.classList.remove("apretado")));
+  });
+
+  // Deslizar el celular pasa al siguiente negocio
+  const celular = document.querySelector(".pantalla-negocio");
+  if (celular) {
+    let desde = null;
+    celular.querySelector("img").draggable = false;
+    celular.addEventListener("pointerdown", e => desde = e.clientX);
+    celular.addEventListener("pointerup", e => {
+      if (desde === null) return;
+      const d = e.clientX - desde; desde = null;
+      if (Math.abs(d) < 40) return;
+      const botones = [...document.querySelectorAll(".negocios button")];
+      const i = botones.findIndex(b => b.getAttribute("aria-pressed") === "true");
+      botones[(i + (d < 0 ? 1 : -1) + botones.length) % botones.length].click();
+    });
+  }
 }
 
 // El reflejo del cristal sigue al dedo o al cursor
