@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iceberg Tech — Empresa de soluciones</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap">
 <link rel="icon" href="img/logo.png">
 <meta name="description" content="Micro-apps a tu medida: pedidos, citas, seguimiento y paneles de control. Se abren con un link, sin descargar nada.">
 <meta name="theme-color" content="#f5f5f7">
@@ -266,7 +266,7 @@ h2{font-weight:600;letter-spacing:-.032em}
 @media (max-width:420px){.filtros{border-radius:24px}}
 
 /* Inmersión: la punta arriba, todo lo demás debajo del agua */
-:root{--serif:"Bodoni Moda",Didot,"Times New Roman",serif}
+:root{--serif:"Bricolage Grotesque",var(--f)}
 h2,.ficha-servicio h3,.manifiesto p{font-family:var(--serif);font-weight:500;letter-spacing:-.012em}
 .inmersion{height:330vh;position:relative}
 .escenario{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#dfe9ed}
@@ -307,6 +307,136 @@ nav ul{gap:20px;white-space:nowrap}
   .raices li span{display:none}
 }
 @media (prefers-reduced-motion:reduce){.inmersion{height:auto}.escenario{position:relative;height:240vh}.baja{display:none}}
+
+/* Letra viva, actividades y gestos que enseñan */
+main{gap:0}
+h2,.ficha-servicio h3,.manifiesto p,.punta-txt h1,.raices li,.quiz h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;font-style:normal}
+.punta-txt h1{font-weight:800;line-height:.98}
+.punta-txt h1 em{font-style:normal;font-weight:200}
+.hondo h2{font-weight:700}
+.pal{display:inline-block;white-space:nowrap}
+.let{display:inline-block;transition:translate .35s cubic-bezier(.3,2,.5,1),color .3s}
+.viva .let{animation:sube .8s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*28ms)}
+.viva .let:hover{translate:0 -.12em;color:#1d9fc2}
+.punta-txt h1 em.viva .let{animation:sube .8s cubic-bezier(.2,1.5,.4,1) both,marea 3.6s ease-in-out 1.6s infinite;animation-delay:calc(.45s + var(--i)*45ms),calc(1.6s + var(--i)*130ms)}
+.porletra .let{opacity:0}
+@keyframes sube{from{opacity:0;transform:translateY(.7em) rotate(7deg);font-weight:200}}
+@keyframes marea{50%{transform:translateY(-.07em);font-weight:700}}
+
+.punto{position:absolute;z-index:3;width:52px;height:52px;border-radius:50%;border:1px solid rgba(230,252,255,.8);background:rgba(160,230,245,.22);color:#fff;font:600 1.5rem var(--f);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:rotate .4s cubic-bezier(.3,1.8,.5,1),background .3s}
+.punto::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #bff3fb;animation:onda 2.2s ease-out infinite}
+.punto[aria-pressed=true]{rotate:45deg;background:#e9fdff;color:#06263a}
+.dato{position:absolute;z-index:3;left:50%;bottom:92px;translate:-50% 0;width:min(440px,100% - 32px);padding:16px 20px;border-radius:22px;background:rgba(233,253,255,.94);color:#06131d;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.dato b{display:block;font:700 1.25rem var(--serif)}
+.dato:not([hidden]){animation:entra .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes onda{to{scale:1.9;opacity:0}}
+
+.mano{position:absolute;z-index:4;font-size:2.4rem;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:dedo 1.5s ease-in-out infinite}
+@keyframes dedo{45%{transform:translateY(-12px) scale(.9)}}
+
+.actividad{max-width:760px;margin:40px auto 0;padding:34px 24px;border-radius:30px;background:#fff;color:var(--tinta);box-shadow:0 24px 60px rgba(10,30,50,.12)}
+.avance{height:6px;border-radius:9px;background:#e6ecef;overflow:hidden;margin-bottom:26px}
+.avance i{display:block;height:100%;background:linear-gradient(90deg,#1d9fc2,#0b1218);transition:width .6s cubic-bezier(.3,1.3,.5,1)}
+.quiz h3{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:22px}
+.opciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.opciones button{min-width:190px;padding:20px 22px;border:1px solid #dbe4e8;border-radius:20px;background:#fff;font:500 1.02rem var(--f);color:var(--tinta);cursor:pointer;transition:translate .3s cubic-bezier(.3,1.8,.5,1),border-color .2s,box-shadow .3s;animation:sube .6s cubic-bezier(.2,1.5,.4,1) both}
+.opciones button:hover{translate:0 -6px;border-color:#1d9fc2;box-shadow:0 14px 30px rgba(20,110,140,.18)}
+.opciones button:active{scale:.95}
+.opciones span{display:block;font-size:2rem;margin-bottom:6px}
+.viaje{position:relative;display:flex;justify-content:space-between;margin:8px 0 26px}
+.viaje::before,.viaje::after{content:"";position:absolute;left:24px;right:24px;top:23px;height:3px;background:#e2eaee}
+.viaje::after{right:auto;width:calc((100% - 48px)*var(--k,0));background:#1d9fc2;transition:width .7s cubic-bezier(.3,1.2,.5,1)}
+.viaje button{z-index:1;width:48px;height:48px;border-radius:50%;border:2px solid #e2eaee;background:#fff;font-size:1.25rem;cursor:pointer;transition:scale .35s cubic-bezier(.3,2,.5,1),border-color .3s}
+.viaje button.hecho{border-color:#1d9fc2}
+.viaje button[aria-current=step]{scale:1.25;background:#0b1218;border-color:#0b1218}
+.relato{min-height:5.4em}
+.relato b{display:block;font:700 1.5rem var(--serif)}
+.relato:not(:empty){animation:entra .4s ease-out}
+@media (max-width:520px){.opciones button{min-width:100%}.viaje button{width:40px;height:40px;font-size:1rem}.viaje::before,.viaje::after{top:19px}}
+@media (prefers-reduced-motion:reduce){.porletra .let{opacity:1}.mano{display:none}}
+
+/* Todo el texto entra con movimiento */
+.palabra{display:inline-block;transition:opacity .5s,translate .6s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(var(--i)*26ms)}
+.oculto .palabra{opacity:0;translate:0 14px}
+.btn:hover,nav a:hover{letter-spacing:.035em}
+.btn,nav a{transition:letter-spacing .3s,scale .35s cubic-bezier(.3,1.6,.5,1),translate .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s,opacity .2s}
+@media (prefers-reduced-motion:reduce){.oculto .palabra{opacity:1;translate:none}}
+
+/* ===== Nivel estudio: ritmo Apple, carácter de iceberg ===== */
+:root{--abismo:#04111c;--hondo:#0a2a3d;--hielo:#eef5f7;--glaciar:#9fe3ee;--curva:28px}
+body{background:var(--hielo)}
+:focus-visible{outline:3px solid #2aa9c9;outline-offset:3px}
+h2{font-size:clamp(2.6rem,6.4vw,5.4rem);line-height:1}
+.bloque{padding-top:clamp(96px,12vw,160px);padding-bottom:clamp(80px,10vw,128px)}
+.bloque .frase{font-size:clamp(1.15rem,2vw,1.5rem);max-width:34ch;margin-inline:auto;margin-top:20px;text-wrap:balance}
+
+#catalogo{background:var(--hielo)}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:300px;gap:14px;max-width:1200px;margin-inline:auto}
+.rejilla .ficha{position:relative;padding:0;border-radius:var(--curva);background:var(--abismo);display:block}
+.rejilla .ficha[hidden]{display:none}
+.rejilla:not(:has(.ficha[hidden])) .ficha:first-child{grid-area:span 2/span 2}
+.rejilla:not(:has(.ficha[hidden])) .ficha:nth-child(6){grid-column:span 2}
+.rejilla .ficha .foto{position:absolute;inset:0;height:100%}
+.rejilla .foto img{width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .9s cubic-bezier(.2,.8,.2,1)}
+.rejilla .ficha:hover .foto img{scale:1.07}
+.rejilla .ficha::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(4,17,28,.94) 78%);pointer-events:none}
+.rejilla .ficha>b,.rejilla .ficha>span:not(.foto){position:absolute;z-index:1;left:20px;right:20px;color:#fff;text-align:left}
+.rejilla .ficha>b{bottom:58px;margin:0;font:700 1.45rem var(--serif)}
+.rejilla .ficha>span:not(.foto){bottom:16px;height:40px;overflow:hidden;color:#c5dde5;font-size:.88rem;line-height:20px}
+.ficha-servicio{max-width:1200px;margin:14px auto 0;border-radius:var(--curva)}
+.rejilla:not(:has(.ficha[hidden])) .ficha:first-child{background:linear-gradient(#fdf3c9,#f6d77a)}
+.rejilla:not(:has(.ficha[hidden])) .ficha:first-child .foto img{object-fit:contain;object-position:center;padding:22px 0 104px;box-sizing:border-box;filter:drop-shadow(0 18px 30px rgba(60,30,0,.3))}
+@media (max-width:900px){.rejilla{grid-template-columns:repeat(2,1fr);grid-auto-rows:260px}}
+@media (max-width:520px){.rejilla{grid-template-columns:1fr;grid-auto-rows:340px}.rejilla:not(:has(.ficha[hidden])) .ficha:nth-child(n){grid-area:auto}}
+
+.hielo.bloque,#seguridad{background:radial-gradient(80% 50% at 50% 0,var(--hondo),var(--abismo) 75%) !important}
+#seguridad .capas{max-width:1140px;margin-inline:auto}
+#proceso{background:#fff}
+#proceso ol{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1100px;margin:64px auto 0;text-align:left;counter-reset:n}
+#proceso ol li{display:block;padding:0 28px 0 0;border:0;border-top:2px solid var(--abismo);background:none;box-shadow:none;border-radius:0}
+#proceso ol li::before{display:block;position:static;margin:22px 0 14px;font:200 5rem/1 var(--serif);color:#2aa9c9;background:none;width:auto;height:auto}
+@media (max-width:720px){#proceso ol{grid-template-columns:1fr;gap:32px}}
+.actividad{border-radius:var(--curva)}
+.opciones button svg,.viaje button svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.opciones span{display:flex;justify-content:center;color:#137b99;margin-bottom:10px}
+.viaje button{display:grid;place-items:center;color:var(--tinta)}
+.viaje button svg{width:22px;height:22px}
+.viaje button[aria-current=step]{color:#fff}
+.mano{width:34px;height:34px;border-radius:50%;background:rgba(42,169,201,.55);border:2px solid #fff;font-size:0;animation:dedo 1.5s ease-in-out infinite}
+.mano::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #2aa9c9;animation:onda 1.5s ease-out infinite}
+
+.final{min-height:80vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:120px 22px;color:#eef8fb;background:linear-gradient(var(--hondo),var(--abismo) 70%)}
+.final h2{font-size:clamp(3rem,9vw,8rem);max-width:11ch}
+.final p{max-width:36ch;margin:26px 0 36px;color:#a9cbd6;font-size:1.2rem}
+.final .btn{min-height:60px;padding:0 38px;font-size:1.1rem;background:#fff;color:var(--abismo);border-color:#fff}
+footer{background:var(--abismo);color:#7fa3b0;border-top:1px solid rgba(160,227,238,.18);padding:36px 22px 110px}
+
+.sonda{position:fixed;z-index:15;right:18px;top:50%;translate:0 -50%;height:220px;width:2px;background:rgba(127,163,176,.4);border-radius:2px;pointer-events:none}
+.sonda i{position:absolute;left:-4px;top:0;width:10px;height:10px;border-radius:50%;background:#2aa9c9;box-shadow:0 0 0 4px rgba(42,169,201,.25)}
+.sonda b{position:absolute;right:12px;top:0;translate:0 -30%;white-space:nowrap;font:600 .8rem var(--f);font-variant-numeric:tabular-nums;color:#fff;background:rgba(4,17,28,.8);padding:4px 9px;border-radius:99px}
+@media (max-width:900px){.sonda{display:none}}
+
+/* El iceberg está vivo */
+.hielo-svg{transform-origin:50% 27%;animation:flota 7s ease-in-out infinite;rotate:var(--giro,0deg);scale:var(--zoom,1)}
+.tel{animation:boya 7s ease-in-out infinite}
+.ola.atras{top:calc(64vh - 24px);opacity:.45;animation:ola 17s linear infinite reverse}
+.burbuja{position:absolute;border-radius:50%;border:1px solid rgba(220,250,255,.65);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.8),transparent 45%);animation:burbuja linear infinite;pointer-events:none}
+.tempano{position:absolute;top:calc(64vh - 20px);width:var(--w);height:26px;background:linear-gradient(#fff,#b9d6de);clip-path:polygon(0 80%,22% 30%,40% 48%,62% 0,100% 80%,76% 100%,18% 100%);animation:deriva var(--t) ease-in-out infinite alternate}
+@keyframes flota{0%,100%{transform:translate(0,0) rotate(-1.1deg)}50%{transform:translate(8px,-20px) rotate(1.3deg)}}
+@keyframes boya{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+@keyframes deriva{to{transform:translateX(9vw) rotate(4deg)}}
+@keyframes burbuja{from{transform:translate(0,0);opacity:0}15%{opacity:1}to{transform:translate(26px,-70vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){.burbuja,.tempano{display:none}.hielo-svg,.tel{animation:none}}
+
+/* Hilo conductor: cada capítulo entrega al siguiente */
+html{scroll-behavior:smooth}
+.bloque{position:relative}
+.sigue{display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:100%;margin:72px auto 0;padding:8px 16px;color:inherit;text-decoration:none;font:600 1.05rem var(--f);text-align:center}
+.sigue small{font-weight:400;font-size:.88rem;opacity:.75}
+.sigue i{width:2px;height:54px;background:linear-gradient(transparent,#2aa9c9);position:relative;overflow:visible}
+.sigue i::after{content:"";position:absolute;left:-4px;bottom:-4px;width:10px;height:10px;border-radius:50%;background:#2aa9c9;animation:gota 1.8s ease-in infinite}
+@keyframes gota{0%{transform:translateY(-52px);opacity:0}30%{opacity:1}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sigue i::after{animation:none}}
 </style>
 </head>
 <body>
@@ -450,8 +580,8 @@ main.innerHTML = inmersion + portada + catalogo + b[0] + b[1] + `<div class="par
     <li><h3>La pruebas</h3><p>Te envío un link de prueba y ajustamos hasta que se sienta tuya.</p></li>
     <li><h3>La usas</h3><p>La publico, te enseño a manejarla y tus clientes empiezan a usarla.</p></li></ol>
   </section>
-  <section class="bloque"><h2>¿Otra idea?</h2><p class="frase">También hago páginas web, automatizaciones y videos explicativos.</p>
-    <div class="acciones"><a class="btn solido" data-wa="Hola, quiero contarte sobre mi negocio.">Hablemos por WhatsApp</a></div></section>`;
+  <section class="final"><h2>Hablemos de lo que no se ve.</h2><p>Cuéntame cómo funciona tu negocio. También hago páginas web, automatizaciones y videos explicativos.</p>
+    <a class="btn" data-wa="Hola, quiero contarte sobre mi negocio.">Hablemos por WhatsApp</a></section>`;
 
 document.querySelectorAll("[data-wa]").forEach(a => {
   a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.dataset.wa);
@@ -645,6 +775,168 @@ if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
   addEventListener("resize", hundir);
   hundir();
 }
+
+// Letra viva: cada título entra letra por letra
+const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function partir(el) {
+  let i = 0;
+  el.setAttribute("aria-label", el.textContent);
+  el.innerHTML = el.textContent.split(" ").map(p => `<span class="pal" aria-hidden="true">${[...p].map(c => `<span class="let" style="--i:${i++}">${c}</span>`).join("")}</span>`).join(" ");
+}
+
+// Botones bajo el agua: tocar para aprender qué sostiene la app
+const escenario = inm.querySelector(".escenario"), dato = document.createElement("div");
+dato.className = "dato"; dato.hidden = true; dato.setAttribute("role", "status"); escenario.append(dato);
+[["74%", "101vh", "Pagos revisados", "Tu cliente adjunta el comprobante y tú lo apruebas con un toque."],
+ [innerWidth <= 820 ? "12%" : "54%", "150vh", "Permisos", "El cliente ve su pedido. Tú ves todo el negocio."],
+ ["62%", "214vh", "Respaldos", "Se guarda una copia privada por si algo se borra."]].forEach(([x, y, t, d]) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "punto"; b.textContent = "+"; b.style.left = x; b.style.top = y;
+  b.setAttribute("aria-label", "Ver: " + t); b.setAttribute("aria-pressed", "false");
+  b.onclick = () => {
+    const abrir = b.getAttribute("aria-pressed") !== "true";
+    mundo.querySelectorAll(".punto").forEach(p => p.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", abrir); dato.hidden = true; void dato.offsetWidth; dato.hidden = !abrir;
+    dato.innerHTML = `<b>${t}</b>${d}`;
+  };
+  mundo.append(b);
+});
+
+// Actividad 1: tres preguntas y una recomendación
+document.querySelector(".portada").insertAdjacentHTML("afterend", `<section class="bloque" id="juego"><h2>¿Qué necesita tu negocio?</h2><p class="frase">Responde tres toques y te digo por dónde empezar.</p><div class="actividad quiz"></div></section>
+  <section class="bloque" id="viaje" style="background:#fff"><h2>Sigue un pedido</h2><p class="frase">Toca cada paso para ver qué ocurre.</p><div class="actividad"><div class="viaje"></div><p class="relato" role="status"></p><button class="btn solido" type="button" data-sig>Siguiente paso</button></div></section>`);
+const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const I = {
+  bolsa:"M6 8h12l1 13H5L6 8ZM9 8V6a3 3 0 0 1 6 0v2", agenda:"M4 6h16v15H4zM4 10h16M8 3v5M16 3v5", barras:"M4 20h16M7 16v-5M12 16V5M17 16v-8",
+  libro:"M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4ZM9 8h6", chat:"M4 5h16v11H9l-5 4V5Z", hoja:"M4 4h16v16H4zM4 10h16M4 15h16M10 4v16",
+  uno:"M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM4 21c1-4 4-6 8-6s7 2 8 6", equipo:"M9 5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7ZM2 20c.8-3.5 3.5-5 7-5s6.200 1.500 7 5M16 5.500a3 3 0 0 1 0 6M18 15c2.300.600 3.500 2.300 4 5",
+  link:"M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1", toque:"M9 11V5a1.500 1.500 0 0 1 3 0v6l5 1.500c1.500.500 2 1.500 2 3L18 21h-7l-5-6c-1-1.500 1-3 2.500-1.500L9 14", recibo:"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
+  listo:"M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18ZM8 12l3 3 5-6", entrega:"M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-2-5-7-3-4 0M12 7c2-5 7-3 4 0"
+};
+const PREGUNTAS = [
+  ["¿Qué te quita más tiempo?", [[ic(I.bolsa), "Tomar pedidos", "Pedidos"], [ic(I.agenda), "Agendar citas", "Citas"], [ic(I.barras), "Cuadrar cuentas", "Panel"]]],
+  ["¿Cómo lo llevas hoy?", [[ic(I.libro), "En un cuaderno"], [ic(I.chat), "Por chat"], [ic(I.hoja), "En una hoja"]]],
+  ["¿Quién lo va a usar?", [[ic(I.uno), "Solo yo"], [ic(I.equipo), "Mi equipo"]]]
+];
+const PLAN = { Pedidos:["Micro-app de pedidos", "Tu cliente elige y paga el anticipo desde un link."], Citas:["Agenda de citas", "Horarios libres a la vista y cero cruces."], Panel:["Panel de control", "Tus números y pendientes en una pantalla."] };
+const quiz = document.querySelector(".quiz");
+let paso = 0, gusto = "Pedidos";
+function preguntar() {
+  const barraAv = `<div class="avance"><i style="width:${paso / PREGUNTAS.length * 100}%"></i></div>`;
+  if (paso < PREGUNTAS.length) {
+    const [q, ops] = PREGUNTAS[paso];
+    quiz.innerHTML = barraAv + `<h3 class="viva">${q}</h3><div class="opciones">${ops.map(([e, t, k], i) => `<button type="button" data-r="${k || ""}" style="animation-delay:${i * 90}ms"><span>${e}</span>${t}</button>`).join("")}</div>`;
+  } else {
+    const [n, d] = PLAN[gusto];
+    quiz.innerHTML = barraAv + `<h3 class="viva">${n}</h3><p>${d}</p><div class="acciones"><a class="btn solido" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, me interesa: " + n)}">Quiero esta</a><button class="btn" type="button" data-otra>Empezar de nuevo</button></div>`;
+  }
+  partir(quiz.querySelector("h3"));
+}
+preguntar();
+quiz.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if ("otra" in b.dataset) paso = 0;
+  else { if (b.dataset.r) gusto = b.dataset.r; paso++; if (paso === PREGUNTAS.length) avisar("Tu recomendación está lista", "★"); }
+  preguntar();
+});
+
+// Actividad 2: el recorrido de un pedido
+const PASOS = [[ic(I.link), "Abre el link", "Tu cliente lo recibe por WhatsApp. No descarga nada."], [ic(I.toque), "Elige", "Escoge el producto y ve el total al instante."], [ic(I.recibo), "Paga el anticipo", "Sube la foto de su comprobante."], [ic(I.listo), "Tú apruebas", "Lo revisas en tu panel y lo confirmas."], [ic(I.entrega), "Entregas", "El pedido queda cerrado y anotado."]];
+const viaje = document.querySelector(".viaje"), relato = document.querySelector(".relato");
+viaje.innerHTML = PASOS.map(([e, t], i) => `<button type="button" data-p="${i}" aria-label="${t}">${e}</button>`).join("");
+let en = 0;
+function ir(n) {
+  en = (n + PASOS.length) % PASOS.length;
+  viaje.style.setProperty("--k", en / (PASOS.length - 1));
+  viaje.querySelectorAll("button").forEach((b, i) => { b.classList.toggle("hecho", i <= en); b.toggleAttribute("aria-current", false); if (i === en) b.setAttribute("aria-current", "step"); });
+  relato.innerHTML = ""; void relato.offsetWidth;
+  relato.innerHTML = `<b>${en + 1}. ${PASOS[en][1]}</b>${PASOS[en][2]}`;
+}
+ir(0);
+document.querySelector("#viaje").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.p) ir(+b.dataset.p); else if ("sig" in b.dataset) ir(en + 1);
+});
+
+// Mano que enseña dónde tocar; desaparece al primer toque
+document.querySelectorAll("#pedidos .escena, #citas .escena, #salud .escena, #juego .quiz, #viaje .actividad").forEach(z => {
+  const m = document.createElement("span");
+  m.className = "mano"; m.textContent = ""; m.setAttribute("aria-hidden", "true");
+  m.style.cssText = z.id === "" && z.classList.contains("escena") ? "left:55%;top:52%" : "right:8%;bottom:8%";
+  z.style.position = "relative"; z.append(m);
+  z.addEventListener("click", () => m.remove(), { once:true, capture:true });
+});
+
+const titulos = document.querySelectorAll(".punta-txt h1 em, .hondo h2, main section > h2, .portada h2, .ficha-servicio h3");
+const h1 = document.querySelector(".punta-txt h1"), em = h1.querySelector("em");
+if (!quieto) {
+  const primera = document.createElement("span"); primera.textContent = h1.firstChild.textContent; h1.firstChild.replaceWith(primera);
+  partir(primera); primera.classList.add("viva");
+  const letras = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return;
+    x.target.classList.remove("porletra"); x.target.classList.add("viva"); letras.unobserve(x.target);
+  }), { threshold:.4 });
+  titulos.forEach(t => { partir(t); t.classList.add("porletra"); letras.observe(t); });
+}
+
+// Párrafos, listas y textos de tarjetas: palabra por palabra
+if (!quieto) {
+  const leer = new IntersectionObserver(es => es.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.remove("oculto"); leer.unobserve(x.target); }
+  }), { rootMargin:"0px 0px -5% 0px" });
+  document.querySelectorAll(".punta-txt p, .hondo p, .frase, #proceso li p, #proceso li h3, .capa h3, .capa p, .ficha b, .ficha > span:not(.foto), .ficha-servicio p").forEach(el => {
+    if (el.children.length) return;
+    el.innerHTML = el.textContent.split(" ").map((w, i) => `<span class="palabra" style="--i:${Math.min(i, 24)}">${w}</span>`).join(" ");
+    el.classList.add("oculto"); leer.observe(el);
+  });
+}
+
+// Mar vivo: burbujas, témpanos, segunda ola y el hielo que responde
+if (!quieto) {
+  const atras = mundo.querySelector(".ola").cloneNode(true); atras.classList.add("atras"); mundo.querySelector(".ola").before(atras);
+  for (let i = 0; i < 26; i++) {
+    const b = document.createElement("span"), t = 4 + i * 7 % 13;
+    b.className = "burbuja"; b.style.cssText = `left:${(i * 37) % 100}%;top:${110 + (i * 53) % 125}vh;width:${t}px;height:${t}px;animation-duration:${6 + i % 7}s;animation-delay:-${i % 9}s`;
+    mundo.append(b);
+  }
+  [[4, 90, 9], [46, 54, 13], [86, 120, 11]].forEach(([x, w, t]) => {
+    const p = document.createElement("span"); p.className = "tempano"; p.style.cssText = `left:${x}%;--w:${w}px;--t:${t}s`; mundo.append(p);
+  });
+  const hielo = mundo.querySelector(".hielo-svg");
+  addEventListener("pointermove", e => hielo.style.setProperty("--giro", (e.clientX / innerWidth - .5) * 4 + "deg"), { passive:true });
+  addEventListener("scroll", () => hielo.style.setProperty("--zoom", 1 + .14 * Math.min(1, scrollY / (inm.offsetHeight || 1))), { passive:true });
+}
+
+// Sonda: cuántos metros llevas bajando
+const sonda = document.createElement("div");
+sonda.className = "sonda"; sonda.setAttribute("aria-hidden", "true"); sonda.innerHTML = "<i></i><b>0 m</b>"; document.body.append(sonda);
+const medir = () => {
+  const p = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)), y = p * 210 + "px";
+  sonda.firstChild.style.top = y; sonda.lastChild.style.top = y; sonda.lastChild.textContent = Math.round(p * 120) + " m";
+};
+addEventListener("scroll", medir, { passive:true }); medir();
+
+// Cada sección invita a la siguiente
+const RUTA = [
+  [".inmersion + .portada", "¿Y en tu negocio?", "Descúbrelo en tres toques"],
+  ["#juego", "Mira cómo funciona", "Sigue un pedido paso a paso"],
+  ["#viaje", "Esto ya está hecho", "Recorre el catálogo"],
+  ["#catalogo", "Pruébalas tú", "Empieza por los pedidos"],
+  ["#pedidos", "También citas", "La agenda se ordena sola"],
+  ["#citas", "Y acompaña personas", "Mi Camino y Brain control"],
+  [".par", "Lo que no se ve", "Debajo del agua"],
+  [".hielo.bloque", "¿Y si algo falla?", "Prueba la seguridad"],
+  ["#seguridad", "Así trabajamos", "Tres pasos"],
+  ["#proceso", "Tu turno", "Hablemos"]
+];
+RUTA.forEach(([desde, titulo, texto]) => {
+  const el = main.querySelector(desde); if (!el) return;
+  const destino = el.nextElementSibling; if (!destino) return;
+  if (!destino.id) destino.id = "paso-" + [...main.children].indexOf(destino);
+  const a = document.createElement("a");
+  a.className = "sigue"; a.href = "#" + destino.id; a.innerHTML = `${titulo}<small>${texto}</small><i aria-hidden="true"></i>`;
+  if (el.matches(".par")) { a.style.margin = "0 auto"; a.style.padding = "48px 16px"; destino.before(a); } else el.append(a);
+});
 
 // El reflejo del cristal sigue al dedo o al cursor
 addEventListener("pointermove", e => {
