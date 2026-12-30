@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iceberg Tech — Micro-apps para tu negocio</title>
+<link rel="icon" href="img/logo.png">
+<meta name="description" content="Micro-apps a tu medida: pedidos, citas, seguimiento y paneles de control. Se abren con un link, sin descargar nada.">
+<meta name="theme-color" content="#f5f5f7">
+<style>
+:root{--tinta:#1d1d1f;--gris:#f5f5f7;--suave:#6e6e73;--azul:#0071e3;
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{font-family:var(--f);color:var(--tinta);background:#fff;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5.4vw,3.5rem);font-weight:600}
+h3{font-size:1.35rem;font-weight:600}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+
+/* Cristal líquido */
+.cristal{--x:30%;--y:0%;position:relative;isolation:isolate;background:rgba(255,255,255,.38);
+  -webkit-backdrop-filter:blur(20px) saturate(200%);backdrop-filter:blur(20px) saturate(200%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(255,255,255,.55),inset 0 0 16px rgba(255,255,255,.22),0 10px 30px rgba(0,20,40,.14)}
+.cristal::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(150px circle at var(--x) var(--y),rgba(255,255,255,.65),transparent 65%)}
+
+nav.cristal{background:rgba(255,255,255,.74);position:fixed;z-index:20;top:max(8px,env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(980px,100% - 16px);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 6px 5px 18px;border-radius:99px;font-size:.85rem}
+nav b{font-weight:600;font-size:1rem;white-space:nowrap}
+nav ul{display:flex;gap:30px;list-style:none}
+nav ul a{text-decoration:none;opacity:.8}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:1px solid var(--azul);border-radius:99px;
+  font:400 1.02rem var(--f);text-decoration:none;color:var(--azul);background:none;cursor:pointer;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}
+.btn:active{scale:.95}
+.btn.solido{background:var(--azul);color:#fff}
+nav .btn{min-height:36px;padding:0 16px;font-size:.85rem}
+.acciones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+
+/* Bloques de proyecto, como la portada de Apple */
+.bloque{position:relative;overflow:hidden;text-align:center;padding:58px 20px 56px;background:var(--gris)}
+.bloque:first-child{padding-top:92px}
+.bloque .frase{font-size:clamp(1.15rem,2.3vw,1.7rem);max-width:28ch;margin:8px auto 0;text-wrap:balance}
+.bloque .mas{list-style:none;margin:18px auto 0;color:var(--suave)}
+.bloque small{display:block;margin-top:14px;color:var(--suave)}
+.oscuro{color:#f5f5f7}
+.oscuro :is(.mas,small){color:#b9c4cc}
+.oscuro .btn{color:#6cb8ff;border-color:#6cb8ff}
+.oscuro .btn.solido{background:var(--azul);border-color:var(--azul);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.par .bloque{padding-top:48px}
+.par h2{font-size:clamp(2rem,3.6vw,2.6rem)}
+.par .frase{font-size:1.2rem}
+
+/* Celular */
+.escena{position:relative;width:min(300px,100%);margin:40px auto 0;text-align:left}
+.cel{height:590px;padding:9px;border-radius:52px;background:linear-gradient(150deg,#5a5d63,#141416 28%,#141416 75%,#4a4d53);box-shadow:0 30px 60px rgba(0,15,30,.28)}
+.cel::after{content:"";position:absolute;top:19px;left:50%;translate:-50% 0;width:88px;height:25px;border-radius:20px;background:#000}
+.pant{height:100%;border-radius:44px;overflow:hidden auto;background:var(--bg);color:var(--tinta);padding:54px 16px 20px;scrollbar-width:none}
+.pant h4{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:4px}
+.pant .sub{color:#66666c;font-size:.86rem;margin-bottom:14px}
+.tarj{background:#fff;border-radius:18px;padding:13px;margin-bottom:9px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.op{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:2px solid transparent;font:600 .92rem var(--f);color:inherit;cursor:pointer}
+.op[aria-pressed=true]{border-color:var(--ac)}
+.rej{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.rej .op{justify-content:center;padding:11px 4px;margin:0}
+.ok{width:100%;background:var(--ac);border:0;color:#fff;margin-top:4px;font-weight:600}
+.aviso{margin-top:8px;text-align:center;font-weight:600;font-size:.88rem;min-height:1.4em}
+.pant img{width:100%;display:block;border-radius:18px;margin-bottom:12px;object-fit:cover}
+.barra{height:8px;border-radius:9px;background:#e4e4ea;overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s}
+.globo{position:absolute;z-index:2;padding:10px 16px;border-radius:99px;font-weight:600;font-size:.85rem;white-space:nowrap;color:var(--tinta);pointer-events:none;animation:flota 6s ease-in-out infinite alternate}
+.globo.a{left:-104px;top:96px}
+.globo.b{right:-96px;bottom:110px;animation-delay:-3s}
+.oscuro .globo{color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 30px rgba(0,0,0,.3)}
+@keyframes flota{to{translate:0 12px}}
+
+/* Debajo del agua */
+.hielo{background:linear-gradient(180deg,#000 180px,#06263f 70%,#02101c);color:#f5f5f7}
+.logo{display:block;width:min(340px,72vw);margin:28px auto 0;mix-blend-mode:screen}
+.debajo{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;list-style:none;max-width:640px;margin:34px auto 0}
+.debajo li{padding:11px 20px;border-radius:99px;background:rgba(255,255,255,.12)}
+
+#proceso ol{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:980px;margin:40px auto 0;text-align:left}
+#proceso li{counter-increment:p;border-top:1px solid #d2d2d7;padding-top:18px}
+#proceso li::before{content:counter(p);display:block;font-size:2.6rem;font-weight:300;color:var(--azul);line-height:1;margin-bottom:12px}
+#proceso p{color:var(--suave);margin-top:6px}
+footer{padding:26px 20px 40px;text-align:center;color:var(--suave);font-size:.8rem;background:var(--gris);margin-top:12px}
+
+/* Portada y carrusel */
+.portada{background:radial-gradient(90% 60% at 50% 100%,#0d4a6e,#04101c 70%);color:#f5f5f7;padding:118px 0 40px;text-align:center}
+.portada h1{font-size:clamp(2.6rem,6.4vw,4.8rem);font-weight:700;padding:0 20px}
+.portada>p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:40ch;margin:18px auto 0;padding:0 20px;color:#c4d6e2}
+.portada .acciones{padding:0 20px;margin-top:26px}
+.carrusel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:48px max(20px,50% - 550px) 8px;scroll-padding-inline:max(20px,50% - 550px);text-align:left;scrollbar-width:thin;scrollbar-color:#35536a transparent}
+.carrusel a{flex:none;width:min(360px,80vw);height:400px;border-radius:28px;overflow:hidden;position:relative;scroll-snap-align:start;text-decoration:none;color:var(--tinta)}
+.carrusel .mini{width:250px;margin:30px auto 0;pointer-events:none}
+.carrusel .mini .cel{height:480px}
+.carrusel .rotulo{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;padding:12px 18px;border-radius:20px;background:rgba(255,255,255,.62)}
+.carrusel .rotulo b{display:block;font-size:1.1rem}
+.flujo{list-style:none;counter-reset:f;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:760px;margin:34px auto 0}
+.flujo li{counter-increment:f;padding:11px 20px;border-radius:99px;background:rgba(255,255,255,.12)}
+.flujo li::before{content:counter(f) ". ";color:#8fe3f2;font-weight:600}
+.btn.wa{position:fixed;z-index:19;right:16px;bottom:max(16px,env(safe-area-inset-bottom));min-height:50px;padding:0 20px;background:#1f9d55;border-color:#1f9d55;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+
+@media (max-width:820px){
+  nav ul{display:none}
+  .par{grid-template-columns:1fr;padding:0}
+  #proceso ol{grid-template-columns:1fr;gap:24px}
+  .globo.a{left:-26px}
+  .globo.b{right:-22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-transparency:reduce){.cristal{background:#fff}}
+
+/* Liquid glass también en botones, y seguridad */
+.btn{-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -2px 6px rgba(255,255,255,.18),0 6px 18px rgba(0,20,45,.16)}
+.btn.solido{background:linear-gradient(180deg,rgba(64,156,255,.92),rgba(0,102,214,.92))}
+.btn.wa{background:linear-gradient(180deg,rgba(52,190,110,.92),rgba(24,135,75,.92))}
+.sellos{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 16px 0}
+.sellos li{padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.1);font-size:.9rem}
+.seguro{background:radial-gradient(38% 34% at 18% 30%,#1fb6a8 0,transparent 70%),radial-gradient(42% 40% at 82% 68%,#3057d5 0,transparent 70%),#04101c}
+.capas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1040px;margin:40px auto 0;text-align:left}
+.capa{display:flex;flex-direction:column;gap:14px;padding:26px 22px;border-radius:30px;background:rgba(255,255,255,.1)}
+.capa p{color:#c9d8e4}
+.capa output{display:block;min-height:4.6em;padding:12px 14px;border-radius:18px;background:rgba(0,0,0,.28);font-size:.92rem}
+.capa .btn{margin-top:auto;color:#fff;border-color:rgba(255,255,255,.45)}
+.paso{min-height:2.9em;max-width:30ch;margin:18px auto 0;font-weight:600}
+.toque{animation:toque .7s ease-out}
+@keyframes toque{35%{scale:.93;box-shadow:0 0 0 7px rgba(0,113,227,.35)}}
+@media (max-width:820px){.capas{grid-template-columns:1fr}}
+
+.marca{display:flex;align-items:center;gap:9px}
+.marca i{width:36px;height:36px;border-radius:50%;background:#000;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.marca i::before{content:"";width:32px;height:14px;background:url(img/logo.png) 50% 0/42px auto no-repeat}
+nav.cristal{padding-left:7px}
+.portada .logo{width:min(300px,64vw);margin:0 auto 22px}
+
+/* Microgestos */
+.btn{overflow:hidden;transition:scale .35s cubic-bezier(.3,1.6,.5,1),translate .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.btn:not(.wa)::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);translate:-120% 0;pointer-events:none}
+.btn:not(.wa){position:relative}
+.btn:hover{translate:0 -2px}
+.btn:hover::after{translate:120% 0;transition:translate .7s ease}
+.op{position:relative;transition:scale .25s cubic-bezier(.3,1.7,.5,1),border-color .2s,background .2s}
+.op:active{scale:.96}
+.rej .op[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 14%,#fff)}
+[data-grupo]:not(.rej) .op[aria-pressed=true]::after,[data-lista] .op[aria-pressed=true]::after{content:"✓";position:absolute;right:-5px;top:-7px;width:21px;height:21px;border-radius:50%;background:var(--ac);color:#fff;font-size:.75rem;display:grid;place-items:center;animation:pop .45s cubic-bezier(.3,1.9,.5,1)}
+.aviso:not(:empty),.paso:not(:empty),.capa output.cambio,.mas:not([hidden]){animation:entra .4s ease-out}
+.cel{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s ease-out}
+.carrusel a{transition:translate .4s cubic-bezier(.3,1.4,.5,1),scale .3s}
+.carrusel a:hover{translate:0 -8px}
+.carrusel a:active{scale:.98}
+.capa{transition:translate .4s cubic-bezier(.3,1.4,.5,1)}
+.capa:hover{translate:0 -5px}
+.capa.alerta{animation:niega .45s}
+nav ul a{position:relative;transition:opacity .2s}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:currentColor;scale:0 1;transition:scale .3s}
+nav ul a:hover{opacity:1}
+nav ul a:hover::after,nav ul a[aria-current]::after{scale:1 1}
+nav.cristal{transition:width .45s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
+nav.compacta{width:min(880px,100% - 40px);box-shadow:inset 0 1px 1px #fff,0 14px 34px rgba(0,10,30,.3)}
+.marca i{transition:rotate .5s cubic-bezier(.3,1.6,.5,1)}
+.marca:hover i{rotate:-12deg}
+@keyframes pop{from{scale:0}}
+@keyframes entra{from{opacity:0;translate:0 8px}}
+@keyframes niega{25%{translate:-8px 0}50%{translate:7px 0}75%{translate:-4px 0}}
+</style>
+</head>
+<body>
+
+<nav class="cristal" aria-label="Principal">
+  <b class="marca"><i aria-hidden="true"></i>Iceberg Tech</b>
+  <ul><li><a href="#pedidos">Pedidos</a></li><li><a href="#citas">Citas</a></li><li><a href="#salud">Salud</a></li><li><a href="#brain">Brain control</a></li><li><a href="#seguridad">Seguridad</a></li><li><a href="#proceso">Cómo trabajo</a></li></ul>
+  <a class="btn solido" data-wa="Hola, quiero una micro-app para mi negocio.">Escríbeme</a>
+</nav>
+
+<main>
+</main>
+
+<a class="btn solido wa" data-wa="Hola, quiero una micro-app para mi negocio.">WhatsApp</a>
+
+<footer>Iceberg Tech · Ecuador · Las pantallas muestran datos de ejemplo.</footer>
+
+<script>
+// Pon aquí tu número con código de país, sin + ni espacios. Ej.: 5939XXXXXXXX
+const WHATSAPP = "";
+
+const op = (t, d = "") => `<button class="tarj op" aria-pressed="false"><span>${t}</span><span>${d}</span></button>`;
+
+const SERVICIOS = [
+  { tab:"Pedidos", titulo:"Pedidos en línea",
+    texto:"Tu cliente elige, ve el total y deja su anticipo. Tú ves cada pedido ordenado.",
+    puntos:["Precios y fotos que cambias tú","Comprobante de pago adjunto","Entrega a domicilio o retiro"],
+    base:"Basada en la app de pedidos de Amaría.", color:["#722038","#fdf3c9"],
+    html:`<img src="img/amaria.jpg" alt="Logo de Amaría" style="height:150px"><h4>Rosca de Reyes</h4><p class="sub">Elige tu sabor</p>
+      <div data-grupo>${op("Clásica","$15")}${op("Dubái","$17")}${op("Nutella con avellana","$15")}</div>
+      <button class="btn ok" data-ok="Pedido de prueba listo">Continuar</button><p class="aviso" role="status"></p>` },
+  { tab:"Citas", titulo:"Agenda de citas y turnos",
+    texto:"Tu cliente escoge día y hora desde un link. Se acabó la agenda desordenada.",
+    puntos:["Horarios libres en tiempo real","Panel para ver el día","Sin descargar nada"],
+    base:"Basada en la app de turnos de una barbería.", color:["#0071e3","#f5f5f7"],
+    html:`<h4>Reserva tu corte</h4><p class="sub">Barbería de ejemplo</p>
+      <div data-grupo>${op("Corte","30 min")}${op("Corte y barba","45 min")}</div>
+      <p class="sub">Hora de mañana</p>
+      <div class="rej" data-grupo>${["09:00","10:00","11:30","15:00","16:30","18:00"].map(h=>`<button class="tarj op" aria-pressed="false">${h}</button>`).join("")}</div>
+      <button class="btn ok" data-ok="Turno de prueba reservado">Reservar</button><p class="aviso" role="status"></p>` },
+  { tab:"Salud", titulo:"Control de quimioterapia",
+    texto:"Una compañera para pacientes y familia: qué toca hoy, cómo se sienten y qué contarle al médico.",
+    puntos:["Recordatorios del tratamiento","Registro diario de síntomas","Se instala en el celular"],
+    base:"Basada en Mi Camino. No reemplaza las indicaciones médicas.", color:["#6437bd","#f8f6fc"],
+    html:`<h4>Hoy</h4><p class="sub">Marca lo que ya hiciste</p>
+      <div data-lista>${op("Tomar agua")}${op("Medicación indicada")}${op("Caminar un poco")}${op("Anotar cómo me siento")}</div>
+      <div class="tarj">Tu avance de hoy<div class="barra"><i></i></div></div>` },
+  { tab:"Brain control", titulo:"Panel de control personal o de negocio",
+    texto:"Proyectos, actividades e ideas en un solo centro de mando, con memoria de lo que decidiste.",
+    puntos:["Todo tu día en una pantalla","Ideas y decisiones guardadas","Listo para sumar IA"],
+    base:"Basada en mi panel Manhattan.", color:["#0b7285","#eef0f6"],
+    html:`<h4>Centro de mando</h4><p class="sub">Toca para completar</p>
+      <div data-lista>${op("Enviar propuesta","Hoy")}${op("Grabar video","Hoy")}${op("Revisar pagos","Vie")}</div>
+      <div class="tarj">Avance<div class="barra"><i></i></div></div>
+      <div class="tarj"><b>Última idea</b><br>Ofrecer citas en línea a consultorios.</div>` }
+];
+
+const main = document.querySelector("main");
+const INFO = [
+  { id:"pedidos", nombre:"Amaría", frase:"Pedidos en línea, del antojo al anticipo.", fondo:"radial-gradient(120% 90% at 50% 100%,#f6d77a,#fdf3c9 60%,#fffaf0)", globos:["Pago adjunto","Pedido nuevo"] },
+  { id:"citas", nombre:"Barbería", frase:"Citas y turnos. Se acabó la agenda desordenada.", fondo:"radial-gradient(110% 80% at 50% 100%,#14467a,#000 68%)", oscuro:true, globos:["Turno 10:00","Aviso enviado"] },
+  { id:"salud", nombre:"Mi Camino", frase:"Control de quimioterapia, un día a la vez.", fondo:"radial-gradient(120% 90% at 50% 100%,#c9b6f2,#f1ecfc 62%,#fbfaff)", globos:["Recordatorio","Síntomas"] },
+  { id:"brain", nombre:"Brain control", frase:"Tu centro de mando, en una pantalla.", fondo:"radial-gradient(110% 80% at 50% 100%,#0b7285,#04161c 66%)", oscuro:true, globos:["Idea guardada","Hoy"] }
+];
+const bloque = (s, i) => {
+  const n = INFO[i];
+  return `<section class="bloque${n.oscuro ? " oscuro" : ""}" id="${n.id}" style="background:${n.fondo}">
+    <h2>${n.nombre}</h2><p class="frase">${n.frase}</p>
+    <div class="acciones"><a class="btn solido" data-wa="Hola, me interesa: ${s.titulo}">Quiero una así</a>
+      <button class="btn" aria-expanded="false" data-mas>Más información</button><button class="btn" data-ver="${i}">Ver cómo funciona</button></div>
+    <ul class="mas" hidden><li>${s.texto}</li>${s.puntos.map(p => `<li>${p}</li>`).join("")}<li><small>${s.base}</small></li></ul>
+    <p class="paso" role="status"></p><div class="escena"><div class="cel"><div class="pant" style="--ac:${s.color[0]};--bg:${s.color[1]}">${s.html}</div></div>
+      <span class="globo a cristal">${n.globos[0]}</span><span class="globo b cristal">${n.globos[1]}</span></div>
+  </section>`;
+};
+const b = SERVICIOS.map(bloque);
+const portada = `<header class="portada"><img class="logo" src="img/logo.png" alt="Iceberg Tech"><h1>Tu negocio en línea,<br>protegido desde el diseño.</h1>
+  <p>Micro-apps para pedidos, citas y control. Tu cliente entra con un link, sin descargar nada.</p>
+  <div class="acciones"><a class="btn solido" data-wa="Hola, quiero agendar una reunión.">Agenda una reunión</a><a class="btn" style="color:#fff;border-color:#8aa5b8" href="#pedidos">Ver proyectos</a></div>
+  <ul class="sellos"><li class="cristal">Acceso con código</li><li class="cristal">Respaldos diarios</li><li class="cristal">Historial de cambios</li></ul>
+  <div class="carrusel">${SERVICIOS.map((s, i) => `<a href="#${INFO[i].id}" style="background:${INFO[i].fondo}">
+    <div class="mini" inert><div class="cel"><div class="pant" style="--ac:${s.color[0]};--bg:${s.color[1]}">${s.html}</div></div></div>
+    <span class="rotulo cristal"><b>${INFO[i].nombre}</b>${s.titulo}</span></a>`).join("")}</div></header>`;
+main.innerHTML = portada + b[0] + b[1] + `<div class="par">${b[2]}${b[3]}</div>
+  <section class="bloque hielo oscuro">
+    <h2>Debajo del agua</h2><p class="frase">Tu cliente ve una pantalla sencilla. Todo lo demás trabaja por ti.</p>
+    <img class="logo" src="img/logo.png" alt="Iceberg Tech">
+    <h3 style="margin-top:44px">Lo que pasa con cada pedido</h3>
+    <ol class="flujo"><li class="cristal">Tu cliente abre el link</li><li class="cristal">Elige y confirma</li><li class="cristal">Adjunta su anticipo</li><li class="cristal">Queda anotado en tu hoja</li><li class="cristal">Lo ves en tu panel</li><li class="cristal">Entregas</li></ol>
+  </section>
+  <section class="bloque seguro oscuro" id="seguridad">
+    <h2>Seguridad que se puede probar</h2><p class="frase">Toca cada ejemplo y mira qué hace la app.</p>
+    <div class="capas">
+      <article class="capa cristal"><h3>Freno a los intrusos</h3><p>Los códigos errados se cuentan y, al pasar el límite, se bloquean.</p>
+        <output>Nadie ha intentado entrar.</output><button class="btn" data-seg="codigo">Probar un código falso</button></article>
+      <article class="capa cristal"><h3>Cada quien ve lo suyo</h3><p>Los permisos se revisan en el servidor, no solo en la pantalla.</p>
+        <output>Cliente: ve el menú y su propio pedido.</output><button class="btn" data-seg="rol">Cambiar de usuario</button></article>
+      <article class="capa cristal"><h3>Nada se pierde</h3><p>Copia privada diaria y registro de cada cambio.</p>
+        <output>Hoja de pedidos al día.</output><button class="btn" data-seg="copia">Simular un borrado</button></article>
+    </div>
+    <small>Protecciones aplicadas en la app de pedidos; en cada proyecto se ajustan a lo que necesita. Ningún sistema es invulnerable.</small>
+  </section>
+  <section class="bloque" id="proceso"><h2>Cómo trabajo</h2>
+    <ol><li><h3>Me cuentas</h3><p>Qué vendes, cómo atiendes hoy y qué te quita tiempo.</p></li>
+    <li><h3>La pruebas</h3><p>Te envío un link de prueba y ajustamos hasta que se sienta tuya.</p></li>
+    <li><h3>La usas</h3><p>La publico, te enseño a manejarla y tus clientes empiezan a usarla.</p></li></ol>
+  </section>
+  <section class="bloque"><h2>¿Otra idea?</h2><p class="frase">También hago páginas web, automatizaciones y videos explicativos.</p>
+    <div class="acciones"><a class="btn solido" data-wa="Hola, quiero contarte sobre mi negocio.">Hablemos por WhatsApp</a></div></section>`;
+
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.dataset.wa);
+  a.target = "_blank"; a.rel = "noopener";
+});
+
+addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if ("mas" in b.dataset) {
+    const l = b.closest(".bloque").querySelector(".mas");
+    l.hidden = !l.hidden; b.setAttribute("aria-expanded", !l.hidden); return;
+  }
+  const pant = b.closest(".pant"); if (!pant) return;
+  const grupo = b.closest("[data-grupo]"), lista = b.closest("[data-lista]");
+  if (grupo) grupo.querySelectorAll(".op").forEach(o => o.setAttribute("aria-pressed", o === b));
+  if (lista) {
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+    pant.querySelector(".barra i").style.width = 100 * lista.querySelectorAll("[aria-pressed=true]").length / lista.children.length + "%";
+  }
+  if (b.dataset.ok) {
+    const falta = [...pant.querySelectorAll("[data-grupo]")].some(g => !g.querySelector("[aria-pressed=true]"));
+    pant.querySelector(".aviso").textContent = falta ? "Elige una opción primero" : "✓ " + b.dataset.ok;
+  }
+});
+
+// Recorrido automático: [botón que toca, lo que pasa]
+const RECORRIDOS = [
+  [[1,"Tu cliente elige el sabor."],[3,"Confirma y el pedido queda anotado."]],
+  [[1,"Elige el servicio."],[3,"Escoge una hora libre."],[8,"Reserva y el turno aparece en tu panel."]],
+  [[0,"Marca lo que ya hizo."],[1,"Registra su medicación."],[3,"Anota cómo se siente y ve su avance."]],
+  [[0,"Completas una tarea."],[1,"Luego otra."],[2,"Tu avance se actualiza solo."]]
+];
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+addEventListener("click", async e => {
+  const b = e.target.closest("[data-ver]"); if (!b || b.disabled) return;
+  const i = +b.dataset.ver, bloqueEl = b.closest(".bloque"), pant = bloqueEl.querySelector(".pant"), paso = bloqueEl.querySelector(".paso");
+  b.disabled = true; pant.innerHTML = SERVICIOS[i].html; pant.scrollTop = 0;
+  bloqueEl.querySelector(".escena").scrollIntoView({ block:"center" });
+  for (const [n, texto] of RECORRIDOS[i]) {
+    paso.textContent = texto;
+    await esperar(700);
+    const t = pant.querySelectorAll("button")[n];
+    pant.scrollTo({ top: Math.max(0, t.offsetTop - pant.clientHeight / 2), behavior:"smooth" });
+    t.classList.add("toque"); t.click();
+    await esperar(1500);
+  }
+  b.disabled = false;
+});
+
+let intentos = 0, dueno = false, borrado = false;
+addEventListener("click", e => {
+  const b = e.target.closest("[data-seg]"); if (!b) return;
+  const out = b.parentElement.querySelector("output");
+  if (b.dataset.seg === "codigo") {
+    intentos = Math.min(intentos + 1, 10);
+    out.textContent = intentos < 10 ? "Código errado. Intento " + intentos + " de 10." : "Bloqueado 15 minutos. La dueña, que ya entró, sigue trabajando.";
+  } else if (b.dataset.seg === "rol") {
+    dueno = !dueno;
+    out.textContent = dueno ? "Dueña: ve todos los pedidos, pagos y ajustes." : "Cliente: ve el menú y su propio pedido.";
+  } else {
+    borrado = !borrado;
+    out.textContent = borrado ? "Alguien borró filas. Queda la copia de hoy." : "Filas restauradas desde la copia privada.";
+    b.textContent = borrado ? "Restaurar la copia" : "Simular un borrado";
+  }
+});
+
+// Microgestos: barra compacta, sección activa, respuesta de seguridad e inclinación del celular
+const barra = document.querySelector("nav"), enlaces = barra.querySelectorAll("ul a");
+addEventListener("scroll", () => barra.classList.toggle("compacta", scrollY > 80), { passive:true });
+const visor = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) enlaces.forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + en.target.id));
+}), { rootMargin:"-45% 0px -45% 0px" });
+document.querySelectorAll("main section[id]").forEach(x => visor.observe(x));
+
+addEventListener("click", e => {
+  const b = e.target.closest("[data-seg]"); if (!b) return;
+  const capa = b.closest(".capa"), out = capa.querySelector("output");
+  capa.classList.remove("alerta"); out.classList.remove("cambio"); void capa.offsetWidth;
+  out.classList.add("cambio"); if (b.dataset.seg === "codigo") capa.classList.add("alerta");
+});
+
+if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) {
+  document.querySelectorAll(".bloque .escena").forEach(esc => {
+    const cel = esc.querySelector(".cel");
+    esc.addEventListener("pointermove", e => {
+      const r = esc.getBoundingClientRect();
+      cel.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 7 + "deg");
+      cel.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 4 + "deg");
+    });
+    esc.addEventListener("pointerleave", () => cel.removeAttribute("style"));
+  });
+}
+
+// El reflejo del cristal sigue al dedo o al cursor
+addEventListener("pointermove", e => {
+  const c = e.target.closest?.(".cristal"); if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--x", e.clientX - r.left + "px");
+  c.style.setProperty("--y", e.clientY - r.top + "px");
+}, { passive:true });
+</script>
+</body>
+</html>
