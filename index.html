@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iceberg Tech — Empresa de soluciones</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&display=swap">
 <link rel="icon" href="img/logo.png">
 <meta name="description" content="Micro-apps a tu medida: pedidos, citas, seguimiento y paneles de control. Se abren con un link, sin descargar nada.">
 <meta name="theme-color" content="#f5f5f7">
@@ -199,6 +201,112 @@ dialog [data-cerrar]{float:right}
 .son:active{scale:.85}
 .son[aria-pressed=false]{opacity:.45;text-decoration:line-through}
 @media (min-width:821px){.son{margin-left:0}}
+
+/* Personalidad: isla dinámica, frase que se enciende y movimiento al bajar */
+.isla{position:fixed;z-index:30;top:max(8px,env(safe-area-inset-top));left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:10px;
+  width:120px;height:46px;overflow:hidden;white-space:nowrap;border-radius:99px;background:#000;color:#fff;font:600 .95rem var(--f);
+  box-shadow:0 16px 40px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.14);opacity:0;scale:.6;pointer-events:none;
+  transition:width .55s cubic-bezier(.3,1.5,.5,1),opacity .25s,scale .55s cubic-bezier(.3,1.5,.5,1)}
+.isla.abierta{width:min(330px,100% - 24px);opacity:1;scale:1}
+.isla i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#30d158;color:#000;font-style:normal;font-size:.8rem}
+.isla.abierta i{animation:pop .5s .12s cubic-bezier(.3,1.9,.5,1) backwards}
+.manifiesto{padding:110px 22px;background:#000;color:#fff;text-align:center}
+.manifiesto p{max-width:18ch;margin:auto;font-size:clamp(2.1rem,5.4vw,4rem);font-weight:700;letter-spacing:-.025em;line-height:1.12}
+.manifiesto span{opacity:.16;transition:opacity .25s,color .4s}
+.manifiesto span.on{opacity:1}
+.manifiesto span.on.luz{color:#8fe3f2}
+.video{transform:scale(var(--crece,1));transform-origin:50% 0;will-change:transform}
+.escena,.rejilla .ficha,.capa{transition:opacity .6s,transform .8s cubic-bezier(.2,1.2,.4,1),translate .4s cubic-bezier(.3,1.4,.5,1),box-shadow .3s}
+.porver{opacity:0;transform:translateY(60px) scale(.94)}
+.btn{--mx:0px;--my:0px}
+.btn:not(.wa):hover{translate:var(--mx) calc(var(--my) - 2px)}
+.btn.wa{animation:late 3.2s ease-in-out infinite}
+dialog[open]{animation:crece .5s cubic-bezier(.25,1.3,.45,1)}
+dialog[open] img{animation:crece .55s cubic-bezier(.25,1.3,.45,1) backwards}
+dialog[open] img+img{animation-delay:.08s}
+@keyframes late{0%,82%,100%{scale:1}88%{scale:1.09}94%{scale:.98}}
+@keyframes crece{from{opacity:0;scale:.82}}
+@media (prefers-reduced-motion:reduce){.manifiesto span{opacity:1}.porver{opacity:1;transform:none}.video{transform:none}}
+
+/* Capa premium: tinta abisal, plata y hielo; menos adornos, más aire */
+:root{--tinta:#0b1218;--suave:#5f6b75;--azul:#0b6e8f;--gris:#f4f6f7}
+.btn{min-height:48px;padding:0 28px;font-weight:500;letter-spacing:.005em;border-color:rgba(11,18,24,.22);color:var(--tinta);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 1px 2px rgba(0,20,40,.06)}
+.btn.solido{background:linear-gradient(180deg,#22303b,#0b1218);border-color:#0b1218;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 28px rgba(5,15,25,.22)}
+.oscuro .btn,.portada .btn{color:#eef7fb !important;border-color:rgba(255,255,255,.28) !important}
+.oscuro .btn.solido,.portada .btn.solido{background:linear-gradient(180deg,#fff,#d9e8ef);color:#06131d !important;border-color:#fff !important}
+nav .btn{min-height:36px;padding:0 18px}
+.btn.wa{background:rgba(9,20,30,.82);border-color:rgba(255,255,255,.22);color:#fff;font-size:.92rem;padding:0 20px;animation:none}
+.btn.wa::before{content:"";width:7px;height:7px;border-radius:50%;background:#43d17a;margin-right:10px;box-shadow:0 0 0 4px rgba(67,209,122,.18)}
+.globo,.sellos{display:none}
+.portada{background:radial-gradient(70% 42% at 50% 0,#12374d,transparent 70%),linear-gradient(#050b11,#050b11 62%,#0a2433 100%);padding-bottom:96px;position:relative}
+.portada::after{content:"";position:absolute;left:8%;right:8%;bottom:48px;height:1px;background:linear-gradient(90deg,transparent,rgba(190,236,247,.75),transparent)}
+.portada h1{font-weight:600;letter-spacing:-.035em;background:linear-gradient(180deg,#fff 35%,#a9c6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.portada h1 span{font-weight:300;letter-spacing:.005em;color:#bfe9f4;margin-top:14px}
+.portada>p{font-weight:300;color:#aebfca}
+.video{margin-top:52px;padding:1px;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08));box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 90px rgba(80,190,220,.14)}
+.video video{border-radius:25px}
+h2{font-weight:600;letter-spacing:-.032em}
+.bloque{padding-top:104px;padding-bottom:96px}
+.par .bloque{padding-top:80px}
+.bloque .frase{font-weight:300;color:var(--suave);margin-top:14px}
+.oscuro .frase{color:#b9cbd6}
+.acciones{margin-top:28px;gap:10px}
+.filtros{gap:2px;width:max-content;max-width:100%;margin:36px auto 40px;padding:5px;border-radius:99px;background:rgba(11,18,24,.06);flex-wrap:wrap}
+.filtros .btn{min-height:38px;padding:0 18px;border-color:transparent;box-shadow:none;background:none;font-size:.92rem}
+.filtros .btn.solido{background:#fff;color:var(--tinta);box-shadow:0 2px 10px rgba(0,20,40,.12)}
+.rejilla{gap:20px}
+.ficha{border-radius:22px;box-shadow:0 1px 0 rgba(11,18,24,.04),0 18px 44px rgba(10,30,50,.08)}
+.ficha b{font-weight:600;letter-spacing:-.01em;margin-top:12px}
+.ficha-servicio{background:linear-gradient(160deg,#0b1218,#103447);border-radius:22px;padding:56px 24px;margin-top:20px}
+.ficha-servicio h3{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:600;letter-spacing:-.025em}
+.ficha-servicio p{font-weight:300;color:#b9cbd6}
+.ficha-servicio .btn.solido{background:linear-gradient(180deg,#fff,#d9e8ef);color:#06131d}
+#proceso ol li::before{font-weight:200;color:var(--tinta)}
+.marca{font-weight:500;letter-spacing:.01em}
+@media (max-width:420px){.filtros{border-radius:24px}}
+
+/* Inmersión: la punta arriba, todo lo demás debajo del agua */
+:root{--serif:"Bodoni Moda",Didot,"Times New Roman",serif}
+h2,.ficha-servicio h3,.manifiesto p{font-family:var(--serif);font-weight:500;letter-spacing:-.012em}
+.inmersion{height:330vh;position:relative}
+.escenario{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#dfe9ed}
+.mundo{position:absolute;inset:0 0 auto;height:240vh;will-change:transform}
+.cielo{position:absolute;inset:0 0 auto;height:64vh;background:linear-gradient(#cfdde3,#eef4f5 75%,#f8fbfb)}
+.mar{position:absolute;inset:64vh 0 0;background:linear-gradient(#1a6f86,#0a3a52 18%,#052033 48%,#020a12 85%)}
+.mar::before{content:"";position:absolute;inset:0 0 40%;background:repeating-linear-gradient(104deg,transparent 0 9vw,rgba(190,244,255,.09) 11vw,transparent 14vw 21vw);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);animation:rayos 14s ease-in-out infinite alternate}
+.hielo-svg{position:absolute;top:0;left:66%;translate:-50% 0;width:min(1000px,100vw);height:230vh}
+.ola{position:absolute;left:0;top:calc(64vh - 13px);width:200%;height:26px;animation:ola 11s linear infinite}
+.punta-txt{position:absolute;left:clamp(22px,6vw,100px);top:17vh;color:#071a26;max-width:min(640px,88vw)}
+.punta-txt h1{font:400 clamp(3.2rem,8.6vw,7.6rem)/.96 var(--serif);letter-spacing:-.025em}
+.punta-txt h1 em{display:block;font-style:italic;color:#0e5c77}
+.punta-txt p{margin-top:22px;font-size:1.05rem;color:#3d535f;max-width:30ch}
+.pieza{position:absolute;border-radius:28px;display:block;box-shadow:0 40px 90px rgba(0,12,22,.45)}
+.tel{left:66%;top:19vh;translate:-50% 0;height:45vh;border:6px solid #0b1218;border-radius:34px}
+.hondo{position:absolute;left:clamp(22px,6vw,100px);color:#eaf8fb;max-width:min(560px,86vw)}
+.hondo h2{font-size:clamp(2.4rem,5.2vw,4.6rem);line-height:1.02;font-weight:400}
+.hondo p{margin-top:18px;color:#a9cbd6;max-width:36ch}
+.losa{border:1px solid rgba(220,250,255,.5);padding:8px;background:rgba(190,240,255,.12);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);height:48vh;width:auto}
+.raices{list-style:none;margin-top:30px}
+.raices li{display:flex;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid rgba(200,240,250,.2);font:italic 400 clamp(1.3rem,2.4vw,2rem) var(--serif)}
+.raices li span{margin-left:auto;font:400 .88rem var(--f);color:#8fc0cf;text-align:right}
+.baja{position:absolute;left:clamp(22px,6vw,100px);bottom:26px;color:#d6f3fa;font-size:.85rem;z-index:2}
+.portada{padding-top:110px}
+.portada h2{font-size:clamp(2.2rem,4.6vw,3.8rem);font-weight:400;padding:0 20px}
+.portada::after{display:none}
+nav ul{gap:20px;white-space:nowrap}
+.losa{aspect-ratio:9/19;object-fit:cover;object-position:left top}
+@media (max-width:1040px){nav ul{display:none}}
+@keyframes ola{to{translate:-50% 0}}
+@keyframes rayos{to{translate:7vw 0}}
+@media (max-width:820px){
+  .punta-txt{top:12vh}
+  .punta-txt p{display:none}
+  .tel{left:64%;top:35vh;height:31vh}
+  .hielo-svg{left:58%;width:150vw}
+  .losa{height:34vh}
+  .raices li span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.inmersion{height:auto}.escenario{position:relative;height:240vh}.baja{display:none}}
 </style>
 </head>
 <body>
@@ -275,11 +383,30 @@ const bloque = (s, i) => {
   </section>`;
 };
 const b = SERVICIOS.map(bloque);
-const portada = `<header class="portada"><h1>Iceberg Tech<span>Empresa de soluciones</span></h1>
-  <p>Micro-apps, paneles y sistematización de negocios, con protección desde el diseño.</p>
+const inmersion = `<header class="inmersion"><div class="escenario"><div class="mundo">
+  <div class="cielo"></div><div class="mar"></div>
+  <svg class="hielo-svg" viewBox="0 0 1000 2300" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d6de"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdf0f7" stop-opacity=".75"/><stop offset=".5" stop-color="#3f93ab" stop-opacity=".45"/><stop offset="1" stop-color="#0b3346" stop-opacity=".1"/></linearGradient></defs>
+    <path fill="url(#g1)" d="M250 640 L360 520 L410 540 L520 300 L575 410 L630 380 L790 640 Z"/>
+    <path fill="#8fb8c6" opacity=".55" d="M520 300 L545 640 L410 640 L465 470 Z M630 380 L680 640 L790 640 Z"/>
+    <path fill="url(#g2)" d="M250 640 L790 640 L930 880 L870 1180 L960 1450 L780 1800 L620 2180 L470 2250 L300 1900 L110 1620 L170 1270 L60 1010 Z"/>
+    <path fill="#e6fbff" opacity=".1" d="M250 640 L480 1100 L170 1270 L60 1010 Z M790 640 L560 1000 L870 1180 Z M480 1100 L640 1600 L300 1900 Z M870 1180 L640 1600 L780 1800 Z"/>
+    <path fill="none" stroke="#d9faff" stroke-opacity=".28" stroke-width="1.5" vector-effect="non-scaling-stroke" d="M250 640 L480 1100 L60 1010 M790 640 L560 1000 L480 1100 L640 1600 L470 2250 M930 880 L560 1000 L870 1180 L640 1600 L960 1450 M170 1270 L480 1100 L300 1900 L640 1600 L620 2180"/>
+  </svg>
+  <svg class="ola" viewBox="0 0 1600 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#1a6f86" d="M0 13 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 V26 H0Z"/><path fill="none" stroke="#e9fdff" stroke-width="1.5" d="M0 13 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0"/></svg>
+  <div class="punta-txt"><h1>Tu cliente ve<em>la punta.</em></h1><p>Iceberg Tech, empresa de soluciones. Micro-apps que se abren con un link.</p></div>
+  <img class="pieza tel" src="img/amaria-1.jpg" alt="App de pedidos que ve el cliente">
+  <div class="hondo" style="top:108vh"><h2>Nosotros construimos lo que la sostiene.</h2><p>Pagos revisados, permisos, respaldos y un panel para decidir.</p></div>
+  <img class="pieza losa" src="img/fiesta-1.jpg" alt="Panel de pagos" style="right:8vw;top:136vh">
+  <div class="hondo" style="top:172vh"><h2>Bajo el agua</h2>
+    <ul class="raices"><li>Pedidos<span>llegan ordenados</span></li><li>Citas<span>sin cruces</span></li><li>Pagos<span>con comprobante</span></li><li>Paneles<span>para decidir</span></li><li>Respaldos<span>cada día</span></li></ul></div>
+  <img class="pieza losa" src="img/brain-2.jpg" alt="Panel Manhattan" style="right:8vw;top:178vh">
+</div><span class="baja">Desliza para sumergirte</span></div></header>`;
+const portada = `<section class="portada bloque oscuro"><h2>Míralo en 22 segundos</h2>
   <div class="video"><video src="img/video.mp4" poster="img/poster.jpg" autoplay muted loop playsinline controls></video></div>
   <div class="acciones"><a class="btn solido" data-wa="Hola, quiero agendar una reunión.">Agenda una reunión</a><a class="btn" style="color:#fff;border-color:#8aa5b8" href="#catalogo">Ver catálogo</a></div>
-  <ul class="sellos"><li class="cristal">Acceso con código</li><li class="cristal">Respaldos diarios</li><li class="cristal">Historial de cambios</li></ul></header>`;
+  <ul class="sellos"><li class="cristal">Acceso con código</li><li class="cristal">Respaldos diarios</li><li class="cristal">Historial de cambios</li></ul></section>`;
 // Catálogo de trabajos: [tipo, nombre, frase, imágenes]
 const TRABAJOS = [
   ["Micro-apps","Amaría","Pedidos de Rosca de Reyes con anticipo.",["amaria-1","amaria-2"]],
@@ -299,7 +426,7 @@ const catalogo = `<section class="bloque" id="catalogo"><h2>Catálogo</h2><p cla
   <article class="ficha-servicio"><h3>Sistematización de tu negocio</h3><p>Pasamos pedidos, citas, pagos y reportes del cuaderno o el chat a un solo sistema: hoja de cálculo ordenada, panel para decidir y respaldo.</p>
     <a class="btn solido" data-wa="Hola, quiero sistematizar mi negocio.">Sistematizar mi negocio</a></article>
   <dialog><button class="btn" data-cerrar>Cerrar</button><h3></h3><div></div></dialog></section>`;
-main.innerHTML = portada + catalogo + b[0] + b[1] + `<div class="par">${b[2]}${b[3]}</div>
+main.innerHTML = inmersion + portada + catalogo + b[0] + b[1] + `<div class="par">${b[2]}${b[3]}</div>
   <section class="bloque hielo oscuro">
     <h2>Debajo del agua</h2><p class="frase">Tu cliente ve una pantalla sencilla. Todo lo demás trabaja por ti.</p>
     <img class="logo" src="img/logo.png" alt="Iceberg Tech">
@@ -451,6 +578,73 @@ addEventListener("click", e => {
   else if (b.matches(".op")) tono(1250, 900, .06, .045);
   else tono(520, 760, .09, .04);
 });
+
+// Isla dinámica: cuenta lo que pasa en la página
+const isla = document.createElement("div");
+isla.className = "isla"; isla.setAttribute("role", "status"); document.body.append(isla);
+let cierre;
+function avisar(texto, icono = "✓") {
+  clearTimeout(cierre);
+  isla.classList.remove("abierta"); void isla.offsetWidth;
+  isla.innerHTML = `<i>${icono}</i><span></span>`; isla.lastChild.textContent = texto;
+  isla.classList.add("abierta");
+  cierre = setTimeout(() => isla.classList.remove("abierta"), 2400);
+}
+addEventListener("click", e => {
+  const b = e.target.closest("button, a"); if (!b) return;
+  if (b.matches(".ok")) { const a = b.closest(".pant").querySelector(".aviso").textContent; if (a.startsWith("✓")) avisar(a.slice(2)); }
+  else if (b.matches("[data-seg=codigo]")) avisar("Intento bloqueado y anotado", "!");
+  else if (b.matches("[data-seg=copia]")) avisar("Copia de seguridad a salvo");
+  else if (b.matches("[data-wa]")) avisar("Abriendo WhatsApp", "→");
+  else if (b.matches(".son")) avisar(b.getAttribute("aria-pressed") === "true" ? "Sonidos activados" : "Sonidos apagados", "♪");
+});
+addEventListener("click", e => {
+  const b = e.target.closest("[data-lista] .op"); if (!b) return;
+  if (!b.closest("[data-lista]").querySelector("[aria-pressed=false]")) avisar("Todo listo por hoy", "★");
+});
+
+// Al bajar: el video crece y la frase se enciende palabra por palabra
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  const video = document.querySelector(".video"), palabras = [];
+  let pendiente = false;
+  const mover = () => {
+    pendiente = false;
+    video.style.setProperty("--crece", .9 + .1 * Math.min(1, Math.max(0, (innerHeight - video.getBoundingClientRect().top) / (innerHeight * .6))));
+      };
+  addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } }, { passive:true });
+  mover();
+
+  // Celulares y tarjetas suben con resorte la primera vez que se ven
+  const llegan = new IntersectionObserver(es => es.filter(x => x.isIntersecting).forEach((x, i) => {
+    x.target.style.transitionDelay = i * 70 + "ms"; x.target.classList.remove("porver"); llegan.unobserve(x.target);
+    setTimeout(() => x.target.style.transitionDelay = "", 900);
+  }), { rootMargin:"0px 0px -8% 0px" });
+  document.querySelectorAll(".escena, .rejilla .ficha, .capa").forEach(x => { x.classList.add("porver"); llegan.observe(x); });
+
+  // Botones que se acercan un poco al cursor
+  if (matchMedia("(hover:hover)").matches) document.querySelectorAll(".btn:not(.wa)").forEach(b => {
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty("--mx", (e.clientX - r.left - r.width / 2) * .14 + "px");
+      b.style.setProperty("--my", (e.clientY - r.top - r.height / 2) * .22 + "px");
+    });
+    b.addEventListener("pointerleave", () => { b.style.removeProperty("--mx"); b.style.removeProperty("--my"); });
+  });
+}
+
+// Inmersión: al bajar, el mundo sube y se ve lo que hay bajo el agua
+const inm = document.querySelector(".inmersion"), mundo = inm.querySelector(".mundo"), baja = inm.querySelector(".baja");
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  const hundir = () => {
+    const alto = inm.querySelector(".escenario").clientHeight;
+    const p = Math.min(1, Math.max(0, -inm.getBoundingClientRect().top / (inm.offsetHeight - alto)));
+    mundo.style.transform = `translateY(${-p * (mundo.offsetHeight - alto)}px)`;
+    baja.style.opacity = 1 - p * 6;
+  };
+  addEventListener("scroll", () => requestAnimationFrame(hundir), { passive:true });
+  addEventListener("resize", hundir);
+  hundir();
+}
 
 // El reflejo del cristal sigue al dedo o al cursor
 addEventListener("pointermove", e => {
