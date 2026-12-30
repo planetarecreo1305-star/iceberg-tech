@@ -194,6 +194,11 @@ dialog img{max-width:min(100%,360px);max-height:64vh;border-radius:20px;box-shad
 dialog [data-cerrar]{float:right}
 @media (max-width:900px){.rejilla{grid-template-columns:repeat(2,1fr)}.ficha .foto{height:240px}}
 @media (max-width:420px){.ficha{font-size:.82rem}.ficha .foto{height:210px}.ficha b,.ficha>span:not(.foto){padding:0 12px}}
+
+.son{margin-left:auto;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.07);font-size:1rem;color:var(--tinta);cursor:pointer;transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
+.son:active{scale:.85}
+.son[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+@media (min-width:821px){.son{margin-left:0}}
 </style>
 </head>
 <body>
@@ -201,7 +206,7 @@ dialog [data-cerrar]{float:right}
 <nav class="cristal" aria-label="Principal">
   <b class="marca"><i aria-hidden="true"></i>Iceberg Tech</b>
   <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#pedidos">Pedidos</a></li><li><a href="#citas">Citas</a></li><li><a href="#salud">Salud</a></li><li><a href="#brain">Brain control</a></li><li><a href="#seguridad">Seguridad</a></li><li><a href="#proceso">Cómo trabajo</a></li></ul>
-  <a class="btn solido" data-wa="Hola, quiero una micro-app para mi negocio.">Escríbeme</a>
+  <button class="son" type="button" aria-pressed="true" aria-label="Sonidos">♪</button><a class="btn solido" data-wa="Hola, quiero una micro-app para mi negocio.">Escríbeme</a>
 </nav>
 
 <main>
@@ -427,6 +432,24 @@ addEventListener("click", e => {
     d.showModal();
   }
   if (e.target.closest("[data-cerrar]") || e.target === d) d.close();
+});
+
+// Sonidos sutiles, creados en el navegador; el botón ♪ los apaga
+let audio, conSonido = true;
+function tono(de, a, dur, vol) {
+  audio ||= new AudioContext();
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.frequency.setValueAtTime(de, t); o.frequency.exponentialRampToValueAtTime(a, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur);
+}
+addEventListener("click", e => {
+  const b = e.target.closest("button, a.btn, .carrusel a"); if (!b) return;
+  if (b.classList.contains("son")) { conSonido = !conSonido; b.setAttribute("aria-pressed", conSonido); }
+  if (!conSonido || !window.AudioContext) return;
+  if (b.matches(".ok")) { tono(880, 880, .12, .05); setTimeout(() => tono(1320, 1320, .22, .05), 90); }
+  else if (b.matches(".op")) tono(1250, 900, .06, .045);
+  else tono(520, 760, .09, .04);
 });
 
 // El reflejo del cristal sigue al dedo o al cursor
