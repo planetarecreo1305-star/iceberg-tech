@@ -1768,39 +1768,6 @@ if (!quieto) {
 }
 
 // Bienvenida: el video se ve al entrar, con sonido; al bajar sigue en miniatura
-{
-  // siempre es lo primero que se ve: desde arriba, en cada entrada
-  if (!location.hash) {
-    history.scrollRestoration = "manual"; scrollTo({ top:0, behavior:"instant" });
-    const d = document.createElement("div"), raiz = document.documentElement;
-    d.id = "bienvenida"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Video de bienvenida de Iceberg Tech");
-    d.innerHTML = `<video src="img/bienvenida${matchMedia("(max-width:820px)").matches ? "-movil" : ""}.mp4" poster="img/bienvenida.jpg" playsinline preload="auto"></video>
-      <button type="button" class="tocar"><span>Toca para entrar</span><small>Video con sonido</small></button>
-      <div class="mandos"><button type="button" class="entrar">Saltar</button></div>`;
-    document.body.append(d);
-    raiz.classList.add("con-video");
-    const v = d.querySelector("video"), tocar = d.querySelector(".tocar"), saltar = d.querySelector(".entrar");
-    const achicar = () => {
-      if (scrollY < 40 || v.paused) return;
-      d.classList.add("mini"); d.removeAttribute("role"); saltar.textContent = "Cerrar";
-      removeEventListener("scroll", achicar);
-    };
-    const cerrar = () => {
-      removeEventListener("scroll", achicar); raiz.classList.remove("con-video"); v.pause(); d.remove();
-    };
-    const sonando = () => { tocar.hidden = true; raiz.classList.remove("con-video"); };
-    // nunca arranca mudo: si el navegador no deja sonar solo, espera el toque
-    const reproducir = () => { v.muted = false; v.volume = 1; return v.play().then(sonando); };
-    tocar.onclick = () => reproducir().catch(() => { v.controls = true; sonando(); });
-    saltar.onclick = cerrar;
-    v.addEventListener("click", () => v.paused ? v.play() : v.pause());
-    v.addEventListener("ended", cerrar);
-    v.addEventListener("error", cerrar);
-    addEventListener("scroll", achicar, { passive:true });
-    tocar.focus();
-    reproducir().catch(() => {});
-  }
-}
 
 // El reflejo del cristal sigue al dedo o al cursor
 addEventListener("pointermove", e => {
