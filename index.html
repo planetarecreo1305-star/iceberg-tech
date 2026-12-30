@@ -487,6 +487,12 @@ nav .btn{white-space:nowrap;flex:none}
 .bicho g,.bicho ellipse{animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
 .oso .brazo path,.oso .pata path{stroke-opacity:.4}
 .oso .tronco{animation-name:flotar;animation-duration:.9s}
+.mandibula{transform-origin:162px 57px;animation:morder 1s ease-in-out infinite}
+.fauces{transform-origin:165px 56px;animation:abrir 1s ease-in-out infinite}
+.colmillos{animation:asomar 1s ease-in-out infinite}
+@keyframes morder{0%,100%{rotate:0deg}55%,70%{rotate:36deg}}
+@keyframes abrir{0%,100%{scale:1 .06;opacity:0}55%,70%{scale:1 1;opacity:1}}
+@keyframes asomar{0%,100%{opacity:0}30%,85%{opacity:1}}
 .punta-bufanda{transform-origin:140px 68px;animation:ondear .42s ease-in-out infinite alternate}
 .borla{transform-origin:93px 10px;animation:ondear .3s ease-in-out infinite alternate}
 @keyframes ondear{from{rotate:-9deg}to{rotate:11deg}}
@@ -570,6 +576,17 @@ button:active,a.btn:active,.ficha:active,.sv li:active{scale:.94}
 @keyframes onda{to{scale:5;opacity:0}}
 @media (prefers-reduced-motion:reduce){.onda{display:none}}
 .bicho{opacity:.72}
+
+/* En computadora el texto queda arriba y deja libre la franja por donde pasa el barco */
+@media (min-width:821px){
+  .punta-txt{top:calc(64vh - 132px);translate:0 -100%}
+  .punta-txt h1{font-size:clamp(2.6rem,min(8.6vw,11vh),7.6rem)}
+  .punta-txt p{margin-top:14px;max-width:44ch}
+}
+@media (min-width:821px) and (max-height:730px){
+  .punta-txt h1{font-size:clamp(2.2rem,8vh,4.4rem)}
+  .punta-txt p{margin-top:8px;font-size:.95rem}
+}
 </style>
 </head>
 <body>
@@ -651,11 +668,11 @@ const inmersion = `<header class="inmersion"><div class="escenario"><div class="
   <svg class="hielo-svg" viewBox="0 0 1000 2300" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d6de"/></linearGradient>
     <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccfdb" stop-opacity=".78"/><stop offset=".5" stop-color="#2c6a83" stop-opacity=".72"/><stop offset="1" stop-color="#0b3346" stop-opacity=".6"/></linearGradient></defs>
-    <path fill="url(#g1)" d="M250 640 L360 520 L410 540 L520 300 L575 410 L630 380 L790 640 Z"/>
-    <path fill="#8fb8c6" opacity=".55" d="M520 300 L545 640 L410 640 L465 470 Z M630 380 L680 640 L790 640 Z"/>
-    <path fill="url(#g2)" d="M250 640 L790 640 L930 880 L870 1180 L960 1450 L780 1800 L620 2180 L470 2250 L300 1900 L110 1620 L170 1270 L60 1010 Z"/>
-    <path fill="#e6fbff" opacity=".1" d="M250 640 L480 1100 L170 1270 L60 1010 Z M790 640 L560 1000 L870 1180 Z M480 1100 L640 1600 L300 1900 Z M870 1180 L640 1600 L780 1800 Z"/>
-    <path fill="none" stroke="#d9faff" stroke-opacity=".28" stroke-width="1.5" vector-effect="non-scaling-stroke" d="M250 640 L480 1100 L60 1010 M790 640 L560 1000 L480 1100 L640 1600 L470 2250 M930 880 L560 1000 L870 1180 L640 1600 L960 1450 M170 1270 L480 1100 L300 1900 L640 1600 L620 2180"/>
+    <path fill="url(#g1)" d="M190 640 L320 562 L390 578 L515 425 L585 505 L655 485 L860 640 Z"/>
+    <path fill="#8fb8c6" opacity=".55" d="M515 425 L545 640 L400 640 L462 540 Z M655 485 L715 640 L860 640 Z"/>
+    <path fill="url(#g2)" d="M190 640 L860 640 L1000 900 L965 1200 L1000 1460 L865 1820 L665 2190 L470 2270 L245 1910 L35 1620 L75 1270 L0 1010 Z"/>
+    <path fill="#e6fbff" opacity=".1" d="M190 640 L480 1100 L75 1270 L0 1010 Z M860 640 L560 1000 L965 1200 Z M480 1100 L640 1600 L245 1910 Z M965 1200 L640 1600 L865 1820 Z"/>
+    <path fill="none" stroke="#d9faff" stroke-opacity=".28" stroke-width="1.5" vector-effect="non-scaling-stroke" d="M190 640 L480 1100 L0 1010 M860 640 L560 1000 L480 1100 L640 1600 L470 2270 M1000 900 L560 1000 L965 1200 L640 1600 L1000 1460 M75 1270 L480 1100 L245 1910 L640 1600 L665 2190"/>
   </svg>
   <svg class="ola" viewBox="0 0 1600 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#1a6f86" d="M0 13 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 V26 H0Z"/><path fill="none" stroke="#e9fdff" stroke-width="1.5" d="M0 13 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0 q 50 -11 100 0 t 100 0"/></svg>
   <div class="punta-txt"><h1>Tu cliente ve<em>la punta.</em></h1><p>Iceberg Tech, empresa de soluciones. Micro-apps que se abren con un link.</p></div>
@@ -1045,7 +1062,7 @@ if (!quieto) {
       <g class="cabeza"><g class="oreja"><path d="M148 34 C145 22 158 20 160 31Z" fill="url(#pelo)"/></g>
         <path fill="url(#pelo)" d="M132 40 C138 28 154 27 164 35 C172 40 184 42 192 47 C197 52 194 59 186 60 C176 62 168 64 160 67 C148 72 136 66 134 56Z"/>
         <path d="M151 32 C149 26 155 25 157 30Z" fill="#d9b9ae" stroke="none"/><path d="M172 46 C182 45 192 47 196 52 C194 59 186 60 176 62 C170 58 169 50 172 46Z" fill="#e6dfcc" stroke="none"/><ellipse cx="192.5" cy="49" rx="5" ry="4" fill="#17303c" stroke="none"/><circle cx="194" cy="47.5" r="1.2" fill="#fff" stroke="none"/><path d="M160 39 q6 -3 11 0" fill="none"/><ellipse class="ojo" cx="166" cy="44" rx="2.8" ry="3" fill="#17303c" stroke="none"/><circle cx="167" cy="43" r=".9" fill="#fff" stroke="none"/>
-        <path d="M188 58 C182 57 178 60 172 59" fill="none"/></g>
+        <g class="fauces"><path d="M165 56 L192 57 L186 79 Z" fill="#8e2433" stroke="none"/><path d="M176 68 q7 -4 10 4 z" fill="#f0808c" stroke="none"/></g><g class="mandibula"><path d="M160 56 C170 60 182 59 190 59 C189 67 180 71 172 70 C166 69 161 64 160 56Z" fill="url(#pelo)"/><path d="M175 60 l3 -6 l2 6z M183 59.5 l2.5 -5 l2 5z" fill="#fff" stroke-width=".8"/></g><path class="colmillos" d="M175 58 l3 7 l3 -7z M185 58 l2.5 6 l2.5 -6z" fill="#fff" stroke-width=".8"/></g>
       <g class="bufanda"><path d="M134 34 C142 44 143 58 137 72 L147 70 C153 58 152 44 144 33Z" fill="#1d8fae" stroke="#0f5e75"/><path d="M137 44 l12 -2 M139 56 l11 0 M137 66 l11 -2" stroke="#dff6fb" stroke-width="2.4" fill="none"/><g class="punta-bufanda"><path d="M138 66 C124 68 110 62 94 70 C104 72 108 80 122 77 C130 76 136 74 142 70Z" fill="#1d8fae" stroke="#0f5e75"/><path d="M96 70 l-8 1 M100 72 l-8 5" stroke="#1d8fae" stroke-width="2.4" fill="none"/></g></g>
       <g fill="url(#pelo)">${pata(58, 68)}${brazo(130, 66)}</g>
     </g></svg>`);
@@ -1125,13 +1142,20 @@ if (!quieto) {
   mundo.querySelector(".punta-txt").before(ruta);
   const barco = ruta.firstElementChild, hielo = mundo.querySelector(".hielo-svg");
   const suave = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2, tramo = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  // el barco nunca es más alto que el hueco entre los botones y el agua
+  const caber = () => {
+    const botones = mundo.querySelector(".punta-txt .acciones"); if (!botones) return;
+    const libre = ruta.offsetTop + ruta.offsetHeight - (botones.getBoundingClientRect().bottom - mundo.getBoundingClientRect().top);
+    barco.style.width = Math.max(0, Math.min(innerWidth <= 820 ? 112 : 160, (libre - 48) * 170 / 80)) + "px";
+  };
+  addEventListener("resize", caber); addEventListener("load", caber); document.fonts.ready.then(caber); caber(); setTimeout(caber, 1500);
   let inicio = null;
   const navegar = ahora => {
     requestAnimationFrame(navegar);
     if (inm.getBoundingClientRect().bottom < 0) return;
     inicio ??= ahora;
     const t = ((ahora - inicio) / 1000) % 22, m = mundo.getBoundingClientRect(), h = hielo.getBoundingClientRect(), ancho = barco.offsetWidth;
-    const choque = h.left - m.left + h.width * .27 - ancho * .92;
+    const choque = h.left - m.left + h.width * .21 - ancho * .92;
     const x = -ancho + (choque + ancho) * suave(tramo(t, 0, 12));
     const golpe = t > 12 && t < 13 ? Math.sin((t - 12) * 38) * 5 * (13 - t) : 0;
     const hunde = suave(tramo(t, 13.500, 20));
