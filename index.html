@@ -838,13 +838,49 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 .inmersion .camino h2{transition:opacity .35s}
 .inmersion.arriba .camino h2,.inmersion.arriba .paso-agua{opacity:0 !important}
+
+/* Travesía 2D: el barco es el negocio y el iceberg las nuevas tecnologías, dibujados como la portada */
+#travesia{height:520vh;position:relative;background:#e9eff2;color:#0d1a26}
+#travesia .puente{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  background:linear-gradient(#d5dfe5 0%,#eef3f5 45%,#fbfcfc 62%)}
+#travesia .puente>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#travesia .oleaje{animation:oleaje 7s linear infinite}
+#travesia .oleaje.lento{animation-duration:11s;animation-direction:reverse}
+@keyframes oleaje{to{transform:translateX(-200px)}}
+#travesia .mece{animation:mece 4.6s ease-in-out infinite}
+@keyframes mece{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(5px) rotate(.5deg)}}
+#travesia .humo circle{animation:humear 3.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes humear{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.8}100%{opacity:0;transform:translate(90px,-90px) scale(2.2)}}
+#travesia.fuera-vista svg *{animation-play-state:paused}
+#travesia .hito{position:absolute;top:clamp(84px,13vh,130px);width:min(360px,27vw);
+  opacity:0;visibility:hidden;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+#travesia .hito.izq{left:clamp(16px,3.5vw,56px);transform:translateX(-70px)}
+#travesia .hito.der{right:clamp(16px,3.5vw,56px);transform:translateX(70px)}
+#travesia .hito.ver{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s}
+#travesia .hito h2{font:750 clamp(1.6rem,3vw,2.7rem)/1.04 var(--serif);margin-bottom:12px;color:#0d1a26}
+#travesia .hito h2 em{font-style:normal;display:block;color:var(--c,#2f5b75)}
+#travesia .hito p{font-size:clamp(.98rem,1.25vw,1.1rem);line-height:1.5;color:#46586a}
+#travesia .hito .btn{margin-top:16px;background:#14202c;color:#fff;border-color:#14202c}
+#travesia .rumbo{position:absolute;left:50%;bottom:12px;translate:-50% 0;font-size:.82rem;white-space:nowrap;color:#fff;text-shadow:0 1px 6px #06202c;transition:opacity .3s}
+@media (orientation:portrait){
+  #travesia .hito{top:calc(env(safe-area-inset-top) + 74px);width:auto}
+  #travesia .hito.izq{left:18px;right:18px}#travesia .hito.der{left:18px;right:18px}
+  #travesia .hito h2{font-size:1.6rem;margin-bottom:8px}
+  #travesia .hito p{font-size:.95rem;line-height:1.42}
+}
+@media (prefers-reduced-motion:reduce){
+  #travesia{height:auto;padding-bottom:24px}#travesia .puente{position:static;height:auto;overflow:visible}
+  #travesia .puente>svg{position:relative;height:70vh}#travesia .rumbo{display:none}
+  #travesia .hito{position:static;opacity:1;visibility:visible;transform:none;width:auto;margin:22px 18px}
+  #travesia svg *{animation:none !important}
+}
 </style>
 </head>
 <body>
 
 <nav class="cristal" aria-label="Principal">
   <b class="marca"><i aria-hidden="true"></i>Iceberg Tech</b>
-  <ul><li><a href="#inicio">Inicio</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#productos">Productos</a></li><li><a href="#contacto">Contacto</a></li></ul>
+  <ul><li><a href="#travesia">Inicio</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#productos">Productos</a></li><li><a href="#contacto">Contacto</a></li></ul>
   <button class="son" type="button" aria-pressed="true" aria-label="Sonidos">♪</button><a class="btn solido" data-wa="Hola, quiero una micro-app para mi negocio.">Iniciar proyecto</a>
 </nav>
 
@@ -1752,7 +1788,7 @@ if (!quieto) {
 
 // Lo demás (menú, botones, rótulos, respuestas) también se teclea
 if (!quieto) {
-  const NO = ".pal, .tec, .sonda, .onda, svg, script, style, noscript, textarea, select, video";
+  const NO = "#travesia, .pal, .tec, .sonda, .onda, svg, script, style, noscript, textarea, select, video";
   const ver = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.querySelectorAll(":scope > .tec").forEach(t => t.classList.add("va")); ver.unobserve(e.target); }
   }));
@@ -1858,8 +1894,228 @@ addEventListener("pointermove", e => {
 // Arriba solo se lee la frase del oso; al empezar a bajar aparece el título de los pasos
 {
   const cab = document.getElementById("inicio");
-  const ver = () => cab.classList.toggle("arriba", scrollY < 30);
+  const ver = () => cab.classList.toggle("arriba", cab.getBoundingClientRect().top > -30);
   addEventListener("scroll", ver, { passive:true }); ver();
+}
+
+// Travesía 2D: el barco se aleja hacia el iceberg, lo esquiva y sigue
+{
+  const hito = (lado, desde, hasta, titulo, resalte, texto, extra = "", color = "") =>
+    `<div class="hito ${lado}" data-de="${desde}" data-a="${hasta}" style="${color}"><h2>${titulo}<em>${resalte}</em></h2><p>${texto}</p>${extra}</div>`;
+
+  // Iceberg en volumen: varios picos de caras planas que giran y se iluminan. Base en y=0, unos 1000 de ancho.
+  const dado = n => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+  const caras = [];
+  [[0, 0, 370, 560], [-310, 90, 240, 310], [300, 50, 250, 370], [110, -210, 270, 440], [-150, 190, 170, 170]].forEach(([cx, cz, radio, alto], k) => {
+    const n = 11, niveles = [[0, 1], [.14, .9], [.33, .68], [.55, .5], [.78, .27]];
+    const anillos = niveles.map(([a, r], j) => Array.from({ length:n }, (_, i) => {
+      const u = k * 97 + j * 13 + i, g = (i + (dado(u) - .5) * .7 + j * .35) / n * Math.PI * 2, d = radio * r * (.74 + dado(u + 40) * .52);
+      return [cx + Math.cos(g) * d, j ? -alto * (a + (dado(u + 80) - .5) * .11) : 30, cz + Math.sin(g) * d];
+    }));
+    const punta = [cx + (dado(k + 5) - .5) * radio * .3, -alto, cz];
+    anillos.forEach((an, j) => an.forEach((p, i) => {
+      const s2 = an[(i + 1) % n], arriba = anillos[j + 1];
+      if (!arriba) return caras.push({ v:[p, s2, punta], cx, cz });
+      const q = arriba[i], r = arriba[(i + 1) % n];
+      caras.push({ v:[p, s2, r], cx, cz }, { v:[p, r, q], cx, cz });
+    }));
+  });
+  const luz = [-.62, .55, .56], sombra = [104, 150, 172], brillo = [247, 253, 255];
+  function solido(giro) {
+    const c = Math.cos(giro), si = Math.sin(giro), rota = ([x, y, z]) => [x * c + z * si, y, z * c - x * si];
+    return caras.map(({ v, cx, cz }) => {
+      const [a, b, d] = v.map(rota), eje = rota([cx, 0, cz]);
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], t = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+      let nx = u[1] * t[2] - u[2] * t[1], ny = u[2] * t[0] - u[0] * t[2], nz = u[0] * t[1] - u[1] * t[0];
+      // la normal siempre hacia afuera del pico
+      if (nx * ((a[0] + b[0] + d[0]) / 3 - eje[0]) + nz * ((a[2] + b[2] + d[2]) / 3 - eje[2]) < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      if (nz <= 0) return null;
+      const largo = Math.hypot(nx, ny, nz) || 1, k = Math.min(1, Math.max(0, (nx * luz[0] - ny * luz[1] + nz * luz[2]) / largo));
+      const color = `rgb(${sombra.map((m, i) => Math.round(m + (brillo[i] - m) * Math.pow(k, .85))).join()})`;
+      const puntos = [a, b, d].map(([x, y, z]) => { const f = 1 + z / 3600; return `${(x * f).toFixed(1)},${(y * f).toFixed(1)}`; });
+      return { z:a[2] + b[2] + d[2], html:`<path d="M${puntos.join(" L")}Z" fill="${color}" stroke="${color}"/>` };
+    }).filter(Boolean).sort((m, n) => m.z - n.z).map(f => f.html).join("");
+  }
+
+  // Barco en volumen: popa hacia +z, proa hacia -z, línea de agua en y=0. Al girar se le ve el costado.
+  const casco = [[-150,420],[-80,446],[80,446],[150,420],[190,330],[196,20],[182,-220],[122,-345],[0,-455],[-122,-345],[-182,-220],[-196,20],[-190,330]];
+  const caja = (x, z0, z1) => [[-x*.7,z1+22],[x*.7,z1+22],[x,z1],[x,z0],[x*.7,z0-26],[-x*.7,z0-26],[-x,z0],[-x,z1]];
+  const cubierta1 = caja(132, -230, 280), cubierta2 = caja(86, -185, 190);
+  const tinta = (rgb, k) => `rgb(${rgb.map(v => Math.round(v * k)).join()})`;
+  const mezclar = (a, b, k) => a + (b - a) * k;
+  function barco3d(giro) {
+    const c = Math.cos(giro), si = Math.sin(giro);
+    const ver = (x, y, z) => { const hondo = z * c - x * si, f = 1 + hondo / 3400; return { x:(x * c + z * si) * f, y:(y + hondo * .13) * f, z:hondo }; };
+    const forma = (pts, color, extra = "") => `<path d="M${pts.map(p => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" L")}Z" fill="${color}"${extra}/>`;
+    // una pared vertical de la silueta, con sus ventanas; u va de 0 a 1 a lo largo de ella
+    const paredes = (planta, y0, y1, color, adorno) => planta.map(([ax, az], i) => {
+      const [bx, bz] = planta[(i + 1) % planta.length];
+      let nx = bz - az, nz = ax - bx;
+      if (nx * (ax + bx) / 2 + nz * (az + bz) / 2 < 0) { nx = -nx; nz = -nz; }
+      const largo = Math.hypot(nx, nz), frente = (nz * c - nx * si) / largo;
+      if (frente <= .01) return null;
+      const punto = (u, y, k = 1) => ver(mezclar(ax, bx, u) * k, y, mezclar(az, bz, u) * k);
+      const cuadro = (u0, u1, ya, yb, tono) => forma([punto(u0, ya), punto(u1, ya), punto(u1, yb), punto(u0, yb)], tono);
+      const luz = .72 + .34 * Math.max(0, frente * .8 - (nx * c + nz * si) / largo * .35);
+      return { z:punto(.5, y0).z, html:adorno({ i, punto, cuadro, luz, largo:Math.hypot(bx - ax, bz - az), color:tinta(color, luz), frente }) };
+    }).filter(Boolean).sort((m, n) => m.z - n.z).map(f => f.html).join("");
+    const tapa = (planta, y, color) => forma(planta.map(([x, z]) => ver(x, y, z)), color);
+    const ventanas = (w, ya, yb, paso, tono) => { let t = ""; const n = Math.floor(w.largo / paso); for (let k = 0; k < n; k++) t += w.cuadro((k + .28) / n, (k + .72) / n, ya, yb, tono(k)); return t; };
+
+    let t = paredes(casco, 0, -105, [27, 41, 54], w => {
+      let h = forma([w.punto(0, -105), w.punto(1, -105), w.punto(1, -12, .95), w.punto(0, -12, .95)], w.color, ` stroke="${w.color}"`)
+        + forma([w.punto(0, -12, .95), w.punto(1, -12, .95), w.punto(1, 16, .86), w.punto(0, 16, .86)], tinta([170, 62, 50], w.luz), ` stroke="${tinta([170, 62, 50], w.luz)}"`);
+      h += ventanas(w, -66, -52, 46, () => "#f7c66b") + w.cuadro(0, 1, -118, -103, tinta([246, 243, 234], Math.min(1, w.luz + .1)));
+      const ancla = w.punto(.5, -30), u = w.punto(1, -30), v = w.punto(0, -30);
+      // el nombre, pegado a la popa y a los dos costados
+      if (w.i === 1 || w.i === 4 || w.i === 11) {
+        let p = v, q = u; if (p.x > q.x) [p, q] = [q, p];
+        const ux = (q.x - p.x) / w.largo, uy = (q.y - p.y) / w.largo;
+        if (ux > .25) h += `<text transform="matrix(${ux} ${uy} 0 1 ${ancla.x} ${ancla.y})" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="9" fill="#e3b872" style="font-family:var(--serif)">ATLAS</text>`;
+      }
+      return h;
+    });
+    t += tapa(casco, -110, "#b98d5c") + tapa(casco.map(([x, z]) => [x * .9, z * .93]), -111, "#d6b07e");
+    // mástiles con sus cables
+    const palo = (z, alto) => {
+      const b = ver(0, -110, z), a = ver(0, -alto, z);
+      return { z:b.z, html:`<path d="M${a.x},${a.y} L${ver(-150, -112, z * .7).x},${ver(-150, -112, z * .7).y} M${a.x},${a.y} L${ver(150, -112, z * .7).x},${ver(150, -112, z * .7).y}" stroke="#26333f" stroke-width="1.8" opacity=".6" fill="none"/><path d="M${b.x},${b.y} L${a.x},${a.y}" stroke="#6d4c2f" stroke-width="8" stroke-linecap="round"/><circle cx="${a.x}" cy="${a.y}" r="6" fill="#f2b857"/>` };
+    };
+    const botes = [-1, 1].flatMap(l => [170, 40, -90].map(z => ({ l, z })))
+      .map(({ l, z }) => {
+        const a = ver(l * 110, -176, z + 40), b = ver(l * 110, -176, z - 40), m = ver(l * 116, -158, z);
+        return { z:m.z, html:`<path d="M${a.x},${a.y} Q${m.x},${m.y + 16} ${b.x},${b.y}Z" fill="#f4f1e8" stroke="#8f6b45" stroke-width="4" stroke-linejoin="round"/>` };
+      }).sort((m, n) => m.z - n.z);
+    const piso = (planta, y0, y1, hueco, tono) => paredes(planta, y0, y1, [250, 248, 240], w => forma([w.punto(0, y1), w.punto(1, y1), w.punto(1, y0), w.punto(0, y0)], w.color, ` stroke="${w.color}"`) + ventanas(w, y1 + 16, y0 - 14, hueco, tono)) + tapa(planta, y1, "#d9d4c6");
+    t += piso(cubierta1, -110, -166, 30, k => k % 3 ? "#f2b857" : "#8a5a34");
+    t += botes.filter(b => b.z < 0).map(b => b.html).join("");
+    t += piso(cubierta2, -166, -212, 24, () => "#2f4356");
+    t += botes.filter(b => b.z >= 0).map(b => b.html).join("");
+    // chimeneas y mástiles, de atrás hacia adelante
+    const altas = [120, 25, -70, -160].map((z, k) => {
+      const lados = Array.from({ length:12 }, (_, i) => [Math.cos(i / 12 * Math.PI * 2) * 27, z + Math.sin(i / 12 * Math.PI * 2) * 32]);
+      const cima = -348 - k * 6;
+      let h = lados.map(([ax, az], i) => {
+        const [bx, bz] = lados[(i + 1) % 12], nx = (ax + bx) / 2, nz = (az + bz) / 2 - z, l = Math.hypot(nx, nz), frente = (nz * c - nx * si) / l;
+        if (frente <= 0) return "";
+        const luz = .74 + .32 * Math.max(0, frente * .7 - (nx * c + nz * si) / l * .5);
+        const tira = (ya, yb, rgb) => forma([ver(ax, ya, az), ver(bx, ya, bz), ver(bx, yb, bz), ver(ax, yb, az)], tinta(rgb, luz), ` stroke="${tinta(rgb, luz)}"`);
+        return tira(-212, cima + 30, [204, 158, 94]) + tira(cima + 30, cima, [30, 40, 52]);
+      }).join("");
+      h += forma(lados.map(([x, pz]) => ver(x, cima, pz)), "#0f1821");
+      return { z:ver(0, 0, z).z, html:h };
+    });
+    t += [...altas, palo(330, 300), palo(-300, 330)].sort((m, n) => m.z - n.z).map(f => f.html).join("");
+    // espuma contra el casco
+    casco.forEach(([ax, az], i) => {
+      const [bx, bz] = casco[(i + 1) % casco.length], p = ver(ax * .9, 18, az * .9), q = ver(bx * .9, 18, bz * .9);
+      if ((p.z + q.z) / 2 > -40) t += `<path d="M${p.x},${p.y} Q${(p.x + q.x) / 2},${(p.y + q.y) / 2 + 14} ${q.x},${q.y}" stroke="#eefbff" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+    });
+    return { html:t, humo:ver(0, -370, 25) };
+  }
+  const nave = `<g class="casco"></g><g class="humo" fill="#aab6bf">${Array.from({ length:5 }, (_, i) => `<circle r="${12 + i}" style="animation-delay:${i * .7}s"/>`).join("")}</g>`;
+
+  const ola = (color, clase, alto) => {
+    let d = "M-400 0";
+    for (let i = -400; i < 3400; i += 200) d += ` q50 ${-alto} 100 0 t100 0`;
+    return `<g class="oleaje ${clase}"><path d="${d} V1800 H-400 Z" fill="${color}"/></g>`;
+  };
+
+  inm.insertAdjacentHTML("beforebegin", `<section id="travesia" aria-label="La travesía de tu negocio"><div class="puente">
+    <svg role="img" aria-label="Un barco navega hacia un iceberg enorme">
+      <g class="hielo" stroke-width="2" stroke-linejoin="round"></g>
+      <g class="mar">${ola("#7fb3c4", "lento", 12)}<g transform="translate(0 18)">${ola("#2f7189", "", 10)}</g><g class="hondura" transform="translate(0 150)">${ola("#1d4a63", "lento", 14)}</g></g>
+      <g class="fauna"></g>
+      <g class="estela" stroke="#dff3f8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+      <g class="nave"><g class="mece">${nave}</g></g>
+    </svg>
+    ${hito("izq", -1, .17, "Bienvenidos a", "Iceberg Tech", "Imagina que este barco es tu negocio. Cada día sale a navegar: atiende, vende y avanza.")}
+    ${hito("izq", .2, .36, "Tu negocio", "va navegando.", "Con el agua tranquila, las citas en el chat, los pedidos en el cuaderno y las cuentas de memoria parecen suficientes.")}
+    ${hito("der", .39, .6, "Lo que se acerca", "es otro nivel.", "Nuevas tecnologías, automatización y sistematización. Si tu negocio no se prepara, puede chocar y fracasar.", "", "--c:#c2610a")}
+    ${hito("izq", .63, .82, "Con Iceberg Tech", "viras a tiempo.", "Sistematizamos tu negocio contigo: llevas el control, ves tus totales claros y esquivas lo que viene.", "", "--c:#1668c9")}
+    ${hito("izq", .86, 2, "Tu negocio", "sigue navegando.", "Ordenado, bajo control y listo para lo nuevo. Es más fácil cuando no lo haces solo.", `<a class="btn" target="_blank" rel="noopener" href="${wa("Hola, quiero sistematizar mi negocio.")}">Sistematizar mi negocio</a>`, "--c:#178a4c")}
+    <span class="rumbo">Desliza para navegar</span></div></section>`);
+
+  const viaje = document.getElementById("travesia"), svg = viaje.querySelector("svg"), q = c => svg.querySelector(c);
+  const hielo = q(".hielo"), marG = q(".mar"), nav = q(".nave"), estela = q(".estela");
+  const hitos = [...viaje.querySelectorAll(".hito")], rumbo = viaje.querySelector(".rumbo");
+  const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const entre = (a, b, p) => { const k = Math.min(1, Math.max(0, (p - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const mezcla = (a, b, k) => a + (b - a) * k;
+  let meta = 0, actual = 0, andando = false, giroPintado = null, rumboPintado = null;
+
+  // a lo lejos, sobre un témpano, el oso persigue al pingüino (los mismos dibujos de la portada)
+  const fauna = q(".fauna");
+  const copia = (tipo, ancho, alto, x, y) => {
+    const dibujo = mundo.querySelector(`.bicho.${tipo} svg`); if (!dibujo) return "";
+    const html = dibujo.outerHTML.replace(/id="(pelo|lomo)"/g, 'id="$1-lejos"').replace(/url\(#(pelo|lomo)\)/g, "url(#$1-lejos)")
+      .replace("<svg ", `<svg x="${x}" y="${y}" width="${ancho}" height="${alto}" style="width:${ancho}px;height:${alto}px;translate:none;filter:none" `);
+    return `<g class="bicho ${tipo}" style="position:static;will-change:auto">${html}</g>`;
+  };
+  const oso3 = copia("oso", 100, 55, -95, -50), pingu3 = copia("pingu", 52, 28, 42, -26);
+  if (oso3 && pingu3) fauna.innerHTML = `<path d="M-112 0 L-86 -8 L18 -6 L46 -10 L108 -2 L96 12 L40 18 L-60 16 Z" fill="#f4fbfd"/><path d="M-112 0 L-60 16 L40 18 L96 12 L108 -2 L100 16 L42 27 L-58 25 Z" fill="#9fc6d4"/>${oso3}${pingu3}`;
+
+  function pintar() {
+    const w = svg.clientWidth, h = svg.clientHeight; if (!w || !h) return;
+    const p = quieto ? .45 : actual, alto = h > w;
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    const horizonte = h * (alto ? .6 : .62), pasa = entre(.86, 1, p);
+    const vira = entre(.6, .82, p), timon = Math.sin(Math.PI * entre(.58, .86, p));
+    // el iceberg nace pequeño y termina enorme, encima del barco
+    const cerca = entre(.02, .6, p), chico = w * (alto ? .2 : .11), grande = alto ? w * 1.5 : Math.min(w * .92, h * 1.4);
+    const anHielo = chico * Math.pow(grande / chico, cerca);
+    const hx = mezcla(w * (alto ? .8 : .75), w / 2, entre(.05, .45, p)) + w * (alto ? .34 : .22) * entre(.6, .86, p) + w * .14 * pasa;
+    hielo.setAttribute("transform", `translate(${hx} ${horizonte + 8}) scale(${anHielo / 1000 * (1 + .1 * pasa)})`);
+    marG.setAttribute("transform", `translate(0 ${horizonte})`);
+    const giroHielo = Math.round((-.55 + .5 * cerca + .75 * entre(.55, 1, p)) * 200) / 200;
+    if (giroHielo !== giroPintado) { giroPintado = giroHielo; hielo.innerHTML = solido(giroHielo); }
+    fauna.style.opacity = entre(.36, .5, p);
+    fauna.setAttribute("transform", `translate(${w * (alto ? .17 : .1) - w * .02 * entre(.4, 1, p)} ${horizonte + (alto ? 30 : 46)}) scale(${(alto ? .52 : Math.min(1, w / 1400)) * (.75 + .25 * entre(.36, .9, p))})`);
+
+    // dónde va el barco, cuánto mide y hacia dónde mira en cada punto del viaje
+    const rumboEn = q => 1.42 * entre(.6, .8, q) - .25 * entre(.86, 1, q);
+    const sitio = q => {
+      const lejos = entre(.04, .58, q), v = entre(.6, .82, q), sale = entre(.86, 1, q);
+      const grandeE = (alto ? w * .98 : Math.min(w * .54, h * .84)) / 400, pegado = (alto ? w * .62 : Math.min(w * .3, h * .48)) / 400;
+      const deLado = alto ? w * .96 / 880 : Math.min(w * .54, h * .86) / 880;
+      return {
+        x:w / 2 - w * (alto ? .02 : .15) * v - w * .05 * sale,
+        y:mezcla(mezcla(h * .92, h * .75, lejos), h * .86, v),
+        e:mezcla(mezcla(grandeE, pegado, lejos), deLado, v) * (1 - .12 * sale)
+      };
+    };
+    const { x:bx, y:piso, e } = sitio(p), giro = Math.round(rumboEn(p) * 200) / 200;
+    if (giro !== rumboPintado) {
+      rumboPintado = giro;
+      const b = barco3d(giro); q(".casco").innerHTML = b.html;
+      q(".humo").setAttribute("transform", `translate(${b.humo.x} ${b.humo.y})`);
+    }
+    nav.setAttribute("transform", `translate(${bx} ${piso}) rotate(${-7 * timon}) scale(${e})`);
+    // la estela dibuja la maniobra: recta al acercarse y en arco al virar
+    const sg = Math.sin(giro), cg = Math.cos(giro);
+    const sx = bx + e * 430 * sg, sy = piso + e * (430 * cg * .13 + 12);
+    const fx = w * .5 + w * (alto ? .2 : .12) * vira, fy = h + 80;
+    const largo = (fy - sy) * .75, cx = sx + sg * largo * 1.3, cy = sy + cg * largo * .5 + 20 * sg;
+    const arco = l => `M${sx + l * e * 150 * cg} ${sy - l * e * 45 * sg} Q${cx + l * e * 190} ${cy} ${fx + l * e * 420} ${fy}`;
+    estela.innerHTML = `<path d="${arco(0)}" stroke-width="${e * 150}" opacity=".13"/><path d="${arco(-1)}" opacity=".8"/><path d="${arco(1)}" opacity=".8"/><path d="${arco(0)}" stroke-dasharray="14 26" opacity=".55"/>`;
+  }
+  function paso() {
+    actual += (meta - actual) * .16;
+    if (Math.abs(meta - actual) < .0004) actual = meta;
+    pintar();
+    if (actual !== meta) requestAnimationFrame(paso); else andando = false;
+  }
+  function mover() {
+    const c = viaje.getBoundingClientRect();
+    meta = Math.min(1, Math.max(0, -c.top / (c.height - innerHeight)));
+    hitos.forEach(x => x.classList.toggle("ver", meta > +x.dataset.de && meta <= +x.dataset.a));
+    rumbo.style.opacity = meta < .03 ? 1 : 0;
+    if (!andando && c.bottom > 0) { andando = true; requestAnimationFrame(paso); }
+  }
+  addEventListener("scroll", mover, { passive:true });
+  addEventListener("resize", () => { mover(); pintar(); }, { passive:true });
+  new IntersectionObserver(es => viaje.classList.toggle("fuera-vista", !es[0].isIntersecting)).observe(viaje);
+  mover(); pintar();
 }
 </script>
 </body>
