@@ -409,7 +409,7 @@ h2{font-size:clamp(2.6rem,6.4vw,5.4rem);line-height:1}
 .final h2{font-size:clamp(3rem,9vw,8rem);max-width:11ch}
 .final p{max-width:36ch;margin:26px 0 36px;color:#a9cbd6;font-size:1.2rem}
 .final .btn{min-height:60px;padding:0 38px;font-size:1.1rem;background:#fff;color:var(--abismo);border-color:#fff}
-footer{background:var(--abismo);color:#7fa3b0;border-top:1px solid rgba(160,227,238,.18);padding:36px 22px 110px}
+footer{margin-top:0;background:var(--abismo);color:#7fa3b0;border-top:1px solid rgba(160,227,238,.18);padding:36px 22px 110px}
 
 .sonda{position:fixed;z-index:15;right:18px;top:50%;translate:0 -50%;height:220px;width:2px;background:rgba(127,163,176,.4);border-radius:2px;pointer-events:none}
 .sonda i{position:absolute;left:-4px;top:0;width:10px;height:10px;border-radius:50%;background:#2aa9c9;box-shadow:0 0 0 4px rgba(42,169,201,.25)}
@@ -437,14 +437,55 @@ html{scroll-behavior:smooth}
 .sigue i::after{content:"";position:absolute;left:-4px;bottom:-4px;width:10px;height:10px;border-radius:50%;background:#2aa9c9;animation:gota 1.8s ease-in infinite}
 @keyframes gota{0%{transform:translateY(-52px);opacity:0}30%{opacity:1}100%{transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sigue i::after{animation:none}}
+
+/* Distribución: Inicio, Servicios, Productos, Contacto */
+nav .btn{white-space:nowrap;flex:none}
+@media (max-width:420px){nav .btn{padding:0 12px;font-size:.8rem}}
+.bloque[hidden]{display:none}
+#inicio,#servicios,#productos,#contacto{scroll-margin-top:0}
+.punta-txt .acciones{justify-content:flex-start;margin-top:28px}
+.punta-txt .btn{color:var(--tinta)}
+.punta-txt .btn.solido{color:#fff}
+.serv{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1140px;margin:56px auto 0;text-align:left}
+.sv{display:flex;flex-direction:column;gap:16px;padding:34px;border-radius:var(--curva);background:#fff;box-shadow:0 18px 44px rgba(10,30,50,.08)}
+.sv svg{width:52px;height:52px;padding:13px;border-radius:16px;background:var(--hielo);fill:none;stroke:#137b99;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sv h3{font:700 clamp(1.5rem,2.6vw,2rem)/1.1 var(--serif);letter-spacing:-.025em}
+.sv p{color:var(--suave)}
+.sv dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 18px;border-radius:18px;background:var(--hielo)}
+.sv dt{font-size:.8rem;color:var(--suave)}
+.sv dd{font-weight:600}
+.sv ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;list-style:none;font-size:.92rem}
+.sv li{padding-left:20px;position:relative}
+.sv li::before{content:"";position:absolute;left:2px;top:.35em;width:6px;height:10px;border:solid #2aa9c9;border-width:0 2px 2px 0;rotate:45deg}
+.sv .btn{margin-top:auto}
+.medida{max-width:1140px;margin:16px auto 0;padding:52px 24px;border-radius:var(--curva);background:linear-gradient(160deg,var(--hondo),var(--abismo));color:#eef8fb}
+.medida h3{font:700 clamp(1.7rem,3.4vw,2.6rem)/1.1 var(--serif)}
+.medida p{max-width:46ch;margin:14px auto 24px;color:#a9cbd6}
+.medida .btn{background:#fff;color:var(--abismo);border-color:#fff}
+.pestanas{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:max-content;max-width:calc(100% - 24px);margin:72px auto 20px;padding:5px;border-radius:30px;background:rgba(11,18,24,.07)}
+.pestanas button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:none;font:500 .98rem var(--f);color:var(--tinta);cursor:pointer;transition:background .3s,box-shadow .3s,scale .2s}
+.pestanas button[aria-selected=true]{background:#fff;box-shadow:0 3px 12px rgba(0,20,40,.14)}
+.pestanas button:active{scale:.96}
+.panel.bloque{max-width:1200px;margin-inline:auto;padding-top:56px;padding-bottom:56px;border-radius:var(--curva);animation:entra .45s ease-out}
+.panel h2{font-size:clamp(2rem,4vw,3.2rem)}
+#productos{padding-bottom:0}
+#productos>#catalogo{margin-top:40px;padding-top:64px}
+#catalogo h2{font-size:clamp(2rem,4vw,3.2rem)}
+.pie{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;max-width:1140px;margin:auto;text-align:left}
+.pie b{display:block;margin-bottom:10px;color:#eef8fb;font-size:.95rem}
+.pie a{display:block;padding:6px 0;color:inherit;text-decoration:none}
+.pie a:hover{color:#fff}
+@media (max-width:1040px) and (min-width:721px){nav ul{display:flex;gap:16px}}
+@media (max-width:820px){.serv{grid-template-columns:1fr}.tel{top:42vh;height:28vh}.punta-txt .acciones{margin-top:16px}.pie{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.sv{padding:24px}.sv ul{grid-template-columns:1fr}.panel.bloque{border-radius:0}}
 </style>
 </head>
 <body>
 
 <nav class="cristal" aria-label="Principal">
   <b class="marca"><i aria-hidden="true"></i>Iceberg Tech</b>
-  <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#pedidos">Pedidos</a></li><li><a href="#citas">Citas</a></li><li><a href="#salud">Salud</a></li><li><a href="#brain">Brain control</a></li><li><a href="#seguridad">Seguridad</a></li><li><a href="#proceso">Cómo trabajo</a></li></ul>
-  <button class="son" type="button" aria-pressed="true" aria-label="Sonidos">♪</button><a class="btn solido" data-wa="Hola, quiero una micro-app para mi negocio.">Escríbeme</a>
+  <ul><li><a href="#inicio">Inicio</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#productos">Productos</a></li><li><a href="#contacto">Contacto</a></li></ul>
+  <button class="son" type="button" aria-pressed="true" aria-label="Sonidos">♪</button><a class="btn solido" data-wa="Hola, quiero una micro-app para mi negocio.">Iniciar proyecto</a>
 </nav>
 
 <main>
@@ -654,7 +695,7 @@ addEventListener("scroll", () => barra.classList.toggle("compacta", scrollY > 80
 const visor = new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) enlaces.forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + en.target.id));
 }), { rootMargin:"-45% 0px -45% 0px" });
-document.querySelectorAll("main section[id]").forEach(x => visor.observe(x));
+document.querySelectorAll("main > [id]").forEach(x => visor.observe(x));
 
 addEventListener("click", e => {
   const b = e.target.closest("[data-seg]"); if (!b) return;
@@ -916,27 +957,65 @@ const medir = () => {
 };
 addEventListener("scroll", medir, { passive:true }); medir();
 
-// Cada sección invita a la siguiente
-const RUTA = [
-  [".inmersion + .portada", "¿Y en tu negocio?", "Descúbrelo en tres toques"],
-  ["#juego", "Mira cómo funciona", "Sigue un pedido paso a paso"],
-  ["#viaje", "Esto ya está hecho", "Recorre el catálogo"],
-  ["#catalogo", "Pruébalas tú", "Empieza por los pedidos"],
-  ["#pedidos", "También citas", "La agenda se ordena sola"],
-  ["#citas", "Y acompaña personas", "Mi Camino y Brain control"],
-  [".par", "Lo que no se ve", "Debajo del agua"],
-  [".hielo.bloque", "¿Y si algo falla?", "Prueba la seguridad"],
-  ["#seguridad", "Así trabajamos", "Tres pasos"],
-  ["#proceso", "Tu turno", "Hablemos"]
+// Reparto: Inicio → Servicios → Productos → Contacto
+const wa = m => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(m);
+const enlace = (clase, texto, m) => `<a class="${clase}" target="_blank" rel="noopener" href="${wa(m)}">${texto}</a>`;
+inm.id = "inicio";
+inm.querySelector(".punta-txt").insertAdjacentHTML("beforeend", `<div class="acciones">${enlace("btn solido", "Iniciar proyecto", "Hola, quiero iniciar un proyecto.")}<a class="btn" href="#servicios">Explorar servicios</a></div>`);
+
+const SERV = [
+  ["toque", "Micro-apps para tu negocio", "Tu cliente abre un link, pide o agenda, y a ti te llega ordenado.", ["Se abre", "Con un link"], ["Descarga", "Ninguna"], ["Pedidos en línea", "Citas y turnos", "Comprobante de anticipo", "Avisos por WhatsApp"]],
+  ["barras", "Paneles de control", "Lo importante del negocio en una pantalla, para decidir sin adivinar.", ["Ves", "Ventas y pendientes"], ["Desde", "Celular o PC"], ["Pagos por revisar", "Permisos por usuario", "Registro de cambios", "Copia de respaldo"]],
+  ["hoja", "Sistematización", "Pasamos el cuaderno y el chat a un solo sistema que tu equipo entiende.", ["Antes", "Todo suelto"], ["Después", "Un solo lugar"], ["Hoja de cálculo ordenada", "Reportes claros", "Automatizaciones", "Te enseño a usarlo"]],
+  ["chat", "Contenido que explica", "Videos y guías para que tus clientes entiendan lo que vendes.", ["Formato", "Video y PDF"], ["Para", "Redes y clientes"], ["Videos explicativos", "Guías en PDF", "Animaciones 2D", "Páginas web"]]
 ];
-RUTA.forEach(([desde, titulo, texto]) => {
-  const el = main.querySelector(desde); if (!el) return;
-  const destino = el.nextElementSibling; if (!destino) return;
-  if (!destino.id) destino.id = "paso-" + [...main.children].indexOf(destino);
-  const a = document.createElement("a");
-  a.className = "sigue"; a.href = "#" + destino.id; a.innerHTML = `${titulo}<small>${texto}</small><i aria-hidden="true"></i>`;
-  if (el.matches(".par")) { a.style.margin = "0 auto"; a.style.padding = "48px 16px"; destino.before(a); } else el.append(a);
+const servicios = document.createElement("section");
+servicios.className = "bloque"; servicios.id = "servicios";
+servicios.innerHTML = `<h2>Servicios</h2><p class="frase">Cuatro formas de ordenar y hacer crecer tu negocio.</p>
+  <div class="serv">${SERV.map(([i, t, d, a, b, l]) => `<article class="sv">${ic(I[i])}<h3>${t}</h3><p>${d}</p>
+    <dl><div><dt>${a[0]}</dt><dd>${a[1]}</dd></div><div><dt>${b[0]}</dt><dd>${b[1]}</dd></div></dl>
+    <ul>${l.map(x => `<li>${x}</li>`).join("")}</ul>${enlace("btn solido", "Cotizar", "Hola, quiero cotizar: " + t)}</article>`).join("")}</div>
+  <div class="medida"><h3>¿Tienes algo distinto en mente?</h3><p>Cuéntame cómo trabajas y te propongo por dónde empezar.</p>${enlace("btn", "Hablar de mi proyecto", "Hola, tengo un proyecto a medida.")}</div>`;
+const productos = document.createElement("section");
+productos.className = "bloque"; productos.id = "productos";
+productos.innerHTML = `<h2>Productos</h2><p class="frase">Apps que ya construimos. Elige una y pruébala.</p>`;
+const portadaEl = main.querySelector(".portada"), contacto = main.querySelector(".final");
+portadaEl.after(servicios, productos);
+contacto.id = "contacto";
+[servicios, productos, contacto].forEach(x => visor.observe(x));
+
+function pestanas(donde, lista, nombre) {
+  const barraP = document.createElement("div");
+  barraP.className = "pestanas"; barraP.setAttribute("role", "tablist"); barraP.setAttribute("aria-label", nombre);
+  donde.append(barraP);
+  const paneles = lista.map(([sel, texto]) => {
+    const p = main.querySelector(sel), b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab"); b.textContent = texto; barraP.append(b);
+    p.classList.add("panel"); donde.append(p);
+    return [b, p];
+  });
+  const abrir = n => paneles.forEach(([b, p], i) => { b.setAttribute("aria-selected", i === n); p.hidden = i !== n; });
+  paneles.forEach(([b], i) => b.onclick = () => abrir(i));
+  abrir(0);
+  addEventListener("hashchange", () => { const i = paneles.findIndex(([, p]) => "#" + p.id === location.hash); if (i >= 0) { abrir(i); paneles[i][1].scrollIntoView(); } });
+}
+main.querySelector("#seguridad").classList.add("bloque");
+pestanas(servicios, [["#juego", "¿Cuál necesito?"], ["#viaje", "Sigue un pedido"], ["#seguridad", "Seguridad"], ["#proceso", "Cómo trabajo"]], "Cómo trabajamos");
+pestanas(productos, [["#pedidos", "Pedidos"], ["#citas", "Citas"], ["#salud", "Mi Camino"], ["#brain", "Brain control"]], "Apps de ejemplo");
+productos.append(main.querySelector("#catalogo"));
+main.querySelector(".par").remove();
+main.querySelector(".hielo.bloque").remove();
+
+[[portadaEl, "#servicios", "Servicios", "Lo que puedo hacer por ti"], [servicios, "#productos", "Productos", "Míralo funcionando"], [productos, "#contacto", "Contacto", "Hablemos"]].forEach(([el, href, t, d]) => {
+  el.insertAdjacentHTML("beforeend", `<a class="sigue" href="${href}">${t}<small>${d}</small><i aria-hidden="true"></i></a>`);
 });
+
+document.querySelector("footer").innerHTML = `<div class="pie">
+  <div><b>Iceberg Tech</b>Empresa de soluciones. Micro-apps, paneles y sistematización de negocios.</div>
+  <div><b>Navegación</b><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#productos">Productos</a></div>
+  <div><b>Ubicación</b>Ecuador</div>
+  <div><b>Contacto</b>${enlace("", "Escríbeme por WhatsApp", "Hola, quiero información.")}</div></div>
+  <p style="margin-top:28px">Las pantallas muestran datos de ejemplo.</p>`;
 
 // El reflejo del cristal sigue al dedo o al cursor
 addEventListener("pointermove", e => {
