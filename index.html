@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Iceberg Tech — Micro-apps para tu negocio</title>
+<title>Iceberg Tech — Empresa de soluciones</title>
 <link rel="icon" href="img/logo.png">
 <meta name="description" content="Micro-apps a tu medida: pedidos, citas, seguimiento y paneles de control. Se abren con un link, sin descargar nada.">
 <meta name="theme-color" content="#f5f5f7">
@@ -168,13 +168,39 @@ nav.compacta{width:min(880px,100% - 40px);box-shadow:inset 0 1px 1px #fff,0 14px
 @keyframes pop{from{scale:0}}
 @keyframes entra{from{opacity:0;translate:0 8px}}
 @keyframes niega{25%{translate:-8px 0}50%{translate:7px 0}75%{translate:-4px 0}}
+
+/* Portada con video y catálogo */
+.portada h1 span{display:block;font-size:.46em;font-weight:500;color:#8fe3f2;margin-top:10px}
+.video{width:min(960px,100% - 24px);margin:34px auto 8px;padding:8px;border-radius:28px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 30px 70px rgba(0,0,0,.45)}
+.video video{display:block;width:100%;aspect-ratio:16/9;border-radius:21px;background:#030a14}
+.filtros{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1100px;margin:0 auto;text-align:left}
+.ficha{display:flex;flex-direction:column;gap:6px;padding:0 0 18px;border:0;border-radius:26px;overflow:hidden;background:#fff;font:400 .92rem var(--f);color:var(--suave);text-align:left;cursor:pointer;box-shadow:0 8px 24px rgba(0,20,40,.08);transition:translate .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.ficha[hidden]{display:none}
+.ficha:hover{translate:0 -6px;box-shadow:0 18px 40px rgba(0,20,40,.18)}
+.ficha .foto{display:block;height:320px;overflow:hidden;background:#0b1520}
+.ficha img{width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .5s}
+.ficha:hover img{scale:1.05}
+.ficha b,.ficha>span:not(.foto){padding:0 18px}
+.ficha b{color:var(--tinta);font-size:1.15rem;margin-top:8px}
+.ficha-servicio{max-width:1100px;margin:14px auto 0;padding:34px 24px;border-radius:26px;background:linear-gradient(135deg,#06263f,#0d5a78);color:#fff}
+.ficha-servicio p{max-width:56ch;margin:10px auto 20px}
+.ficha img[src*="pdf-"]{object-fit:contain;object-position:center}
+dialog{width:min(820px,100% - 24px);max-height:88vh;margin:auto;padding:18px;border:0;border-radius:30px;background:rgba(250,252,255,.88);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);text-align:center}
+dialog::backdrop{background:rgba(3,10,20,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog[open]{animation:entra .35s ease-out}
+dialog div{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+dialog img{max-width:min(100%,360px);max-height:64vh;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+dialog [data-cerrar]{float:right}
+@media (max-width:900px){.rejilla{grid-template-columns:repeat(2,1fr)}.ficha .foto{height:240px}}
+@media (max-width:420px){.ficha{font-size:.82rem}.ficha .foto{height:210px}.ficha b,.ficha>span:not(.foto){padding:0 12px}}
 </style>
 </head>
 <body>
 
 <nav class="cristal" aria-label="Principal">
   <b class="marca"><i aria-hidden="true"></i>Iceberg Tech</b>
-  <ul><li><a href="#pedidos">Pedidos</a></li><li><a href="#citas">Citas</a></li><li><a href="#salud">Salud</a></li><li><a href="#brain">Brain control</a></li><li><a href="#seguridad">Seguridad</a></li><li><a href="#proceso">Cómo trabajo</a></li></ul>
+  <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#pedidos">Pedidos</a></li><li><a href="#citas">Citas</a></li><li><a href="#salud">Salud</a></li><li><a href="#brain">Brain control</a></li><li><a href="#seguridad">Seguridad</a></li><li><a href="#proceso">Cómo trabajo</a></li></ul>
   <a class="btn solido" data-wa="Hola, quiero una micro-app para mi negocio.">Escríbeme</a>
 </nav>
 
@@ -244,14 +270,31 @@ const bloque = (s, i) => {
   </section>`;
 };
 const b = SERVICIOS.map(bloque);
-const portada = `<header class="portada"><img class="logo" src="img/logo.png" alt="Iceberg Tech"><h1>Tu negocio en línea,<br>protegido desde el diseño.</h1>
-  <p>Micro-apps para pedidos, citas y control. Tu cliente entra con un link, sin descargar nada.</p>
-  <div class="acciones"><a class="btn solido" data-wa="Hola, quiero agendar una reunión.">Agenda una reunión</a><a class="btn" style="color:#fff;border-color:#8aa5b8" href="#pedidos">Ver proyectos</a></div>
-  <ul class="sellos"><li class="cristal">Acceso con código</li><li class="cristal">Respaldos diarios</li><li class="cristal">Historial de cambios</li></ul>
-  <div class="carrusel">${SERVICIOS.map((s, i) => `<a href="#${INFO[i].id}" style="background:${INFO[i].fondo}">
-    <div class="mini" inert><div class="cel"><div class="pant" style="--ac:${s.color[0]};--bg:${s.color[1]}">${s.html}</div></div></div>
-    <span class="rotulo cristal"><b>${INFO[i].nombre}</b>${s.titulo}</span></a>`).join("")}</div></header>`;
-main.innerHTML = portada + b[0] + b[1] + `<div class="par">${b[2]}${b[3]}</div>
+const portada = `<header class="portada"><h1>Iceberg Tech<span>Empresa de soluciones</span></h1>
+  <p>Micro-apps, paneles y sistematización de negocios, con protección desde el diseño.</p>
+  <div class="video"><video src="img/video.mp4" poster="img/poster.jpg" autoplay muted loop playsinline controls></video></div>
+  <div class="acciones"><a class="btn solido" data-wa="Hola, quiero agendar una reunión.">Agenda una reunión</a><a class="btn" style="color:#fff;border-color:#8aa5b8" href="#catalogo">Ver catálogo</a></div>
+  <ul class="sellos"><li class="cristal">Acceso con código</li><li class="cristal">Respaldos diarios</li><li class="cristal">Historial de cambios</li></ul></header>`;
+// Catálogo de trabajos: [tipo, nombre, frase, imágenes]
+const TRABAJOS = [
+  ["Micro-apps","Amaría","Pedidos de Rosca de Reyes con anticipo.",["amaria-1","amaria-2"]],
+  ["Micro-apps","Barbería","Citas y turnos desde un link.",["barberia-1","barberia-2"]],
+  ["Micro-apps","Mi Camino","Acompañamiento durante la quimioterapia.",["camino-1","camino-2"]],
+  ["Micro-apps","Qué Hambre","Comida a domicilio en Chone (demo).",["hambre-1","hambre-2"]],
+  ["Paneles","Manhattan","Brain control: proyectos, ideas y cuentas en un centro de mando.",["brain-2","brain-1"]],
+  ["Eventos","Fiesta QR","Invitaciones, pagos y un QR de un solo uso por persona.",["fiesta-1","fiesta-2"]],
+  ["Documentos","Guías en PDF","Cada sistema se entrega explicado paso a paso.",["pdf-amaria","fiesta-2"]],
+  ["Videos","Videos explicativos","Tu servicio contado en segundos, para redes.",["video-microapps"]]
+];
+const TIPOS = ["Todo", ...new Set(TRABAJOS.map(t => t[0]))];
+const catalogo = `<section class="bloque" id="catalogo"><h2>Catálogo</h2><p class="frase">Todo lo que hemos construido. Toca un proyecto para ver sus imágenes.</p>
+  <div class="filtros">${TIPOS.map((t, i) => `<button class="btn${i ? "" : " solido"}" data-filtro="${t}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+  <div class="rejilla">${TRABAJOS.map((t, i) => `<button class="ficha" data-ficha="${i}" data-tipo="${t[0]}">
+    <span class="foto"><img src="img/${t[3][0]}.jpg" alt="Pantalla de ${t[1]}" loading="lazy"></span><b>${t[1]}</b><span>${t[2]}</span></button>`).join("")}</div>
+  <article class="ficha-servicio"><h3>Sistematización de tu negocio</h3><p>Pasamos pedidos, citas, pagos y reportes del cuaderno o el chat a un solo sistema: hoja de cálculo ordenada, panel para decidir y respaldo.</p>
+    <a class="btn solido" data-wa="Hola, quiero sistematizar mi negocio.">Sistematizar mi negocio</a></article>
+  <dialog><button class="btn" data-cerrar>Cerrar</button><h3></h3><div></div></dialog></section>`;
+main.innerHTML = portada + catalogo + b[0] + b[1] + `<div class="par">${b[2]}${b[3]}</div>
   <section class="bloque hielo oscuro">
     <h2>Debajo del agua</h2><p class="frase">Tu cliente ve una pantalla sencilla. Todo lo demás trabaja por ti.</p>
     <img class="logo" src="img/logo.png" alt="Iceberg Tech">
@@ -369,6 +412,22 @@ if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").match
     esc.addEventListener("pointerleave", () => cel.removeAttribute("style"));
   });
 }
+
+addEventListener("click", e => {
+  const d = document.querySelector("dialog");
+  const f = e.target.closest("[data-filtro]"), c = e.target.closest("[data-ficha]");
+  if (f) {
+    document.querySelectorAll("[data-filtro]").forEach(x => { x.classList.toggle("solido", x === f); x.setAttribute("aria-pressed", x === f); });
+    document.querySelectorAll(".ficha").forEach(x => x.hidden = f.dataset.filtro !== "Todo" && x.dataset.tipo !== f.dataset.filtro);
+  }
+  if (c) {
+    const t = TRABAJOS[c.dataset.ficha];
+    d.querySelector("h3").textContent = t[1];
+    d.querySelector("div").innerHTML = t[3].map(n => `<img src="img/${n}.jpg" alt="Pantalla de ${t[1]}">`).join("");
+    d.showModal();
+  }
+  if (e.target.closest("[data-cerrar]") || e.target === d) d.close();
+});
 
 // El reflejo del cristal sigue al dedo o al cursor
 addEventListener("pointermove", e => {
