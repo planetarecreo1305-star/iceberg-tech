@@ -788,7 +788,7 @@ div.vista.libro{line-height:1.25}
 .vista.libro .xl-resumen i{padding:.8cqw 1.2cqw;border:0;border-radius:1cqw;background:#e8f4ee;font-style:normal;font-size:2.1cqw}
 .libro strong{display:block;font-size:3.2cqw;color:#14532d}
 .libro .xl-pestanas{display:flex;gap:2.4cqw;padding:.8cqw 1.6cqw;background:#f3f4f5;border-top:1px solid #d9dde1}
-div.vista.libro .xl-pestanas small{margin-left:auto;font-size:2.1cqw;color:#66737d}
+#cita .libro .xl-pestanas small{margin-left:auto;font-size:2.1cqw;color:#4a5660;opacity:1}
 @media(max-width:820px){
   .movil:has(.libro.ver){width:84vw;height:54.6vw;margin:0 auto calc(48vh - 54.6vw);top:84px;border-width:6px;border-bottom-width:11px}
   .movil:has(.libro.ver)::after,.movil:has(.libro.ver)::before{top:calc(100% + 11px)}
@@ -807,6 +807,21 @@ div.vista.libro .xl-pestanas small{margin-left:auto;font-size:2.1cqw;color:#6673
 .bajada li:nth-child(5){--g1:#f08a1d;--g2:#e8455f;--c:#f08a1d}
 .bajada li:nth-child(6){--g1:#14a05a;--g2:#9ac93a;--c:#14a05a}
 .bajada li:nth-child(7){--g1:#2bb3f0;--g2:#4a5be8;--c:#2bb3f0}
+
+/* El lector: la cámara enfoca el QR, una línea lo recorre y confirma */
+div.vista.lector{gap:6cqw}
+.lector .visor{position:relative;align-self:center;width:70cqw;height:70cqw;padding:9cqw;box-sizing:border-box;
+  background:linear-gradient(#4cc38a 0 0) 0 0/14cqw 1.6cqw,linear-gradient(#4cc38a 0 0) 0 0/1.6cqw 14cqw,linear-gradient(#4cc38a 0 0) 100% 0/14cqw 1.6cqw,linear-gradient(#4cc38a 0 0) 100% 0/1.6cqw 14cqw,
+  linear-gradient(#4cc38a 0 0) 0 100%/14cqw 1.6cqw,linear-gradient(#4cc38a 0 0) 0 100%/1.6cqw 14cqw,linear-gradient(#4cc38a 0 0) 100% 100%/14cqw 1.6cqw,linear-gradient(#4cc38a 0 0) 100% 100%/1.6cqw 14cqw;background-repeat:no-repeat}
+.lector .visor svg{width:100%;height:100%;background:#fff;border-radius:3cqw;padding:3cqw;box-sizing:border-box;fill:#141210}
+.lector .visor u{position:absolute;left:4cqw;right:4cqw;top:8%;height:1.2cqw;border-radius:9px;background:#4cc38a;box-shadow:0 0 4cqw 1cqw rgba(76,195,138,.8)}
+.lector.ver .visor u{animation:barrido 1.3s ease-in-out infinite alternate}
+@keyframes barrido{to{top:90%}}
+.lector .leido{padding:4cqw;border-radius:4cqw;background:#4cc38a;color:#04130c;font-size:4.4cqw}
+.lector .leido strong{display:block;font-size:6cqw}
+.lector.ver .leido{animation:confirma .5s cubic-bezier(.3,1.5,.5,1) 1.3s both}
+@keyframes confirma{from{opacity:0;translate:0 6cqw;scale:.85}}
+@media(prefers-reduced-motion:reduce){.lector.ver .visor u,.lector.ver .leido{animation:none}}
 </style>
 </head>
 <body>
@@ -1515,8 +1530,8 @@ document.querySelector("footer").innerHTML = `<div class="pie">
     ["Un poco más abajo", "Ve solo las horas libres", "Lo ocupado no se puede escoger, así que se acaban los cruces y las disculpas."],
     ["Se confirma solo", "Le llega su código QR", "Queda con su cita y su código en el celular. Sabe el día y la hora sin preguntarte."],
     ["Tu lado del iceberg", "Abres tu panel", "Ves quién viene hoy, a qué hora y cuánto se mueve el día. Decides con datos, no de memoria."],
-    ["Tu libro mágico", "Abres tu libro mágico", "Es tu Excel: todo queda apuntado solo. Ingresos, compras y personas atendidas, con gráficos de barras y un resumen."],
-    ["De vuelta a la superficie", "Llega, muestra el QR y pasa", "Lo escaneas y queda registrado. Rápido para él, ordenado para ti."]
+    ["En la puerta", "El lector lee su QR", "Tienes un lector: tu cliente muestra el código en su celular, el lector lo lee y su llegada queda registrada sola. Sin listas ni preguntar nombres."],
+    ["Tu libro mágico", "Abres tu libro mágico", "Es tu Excel: todo queda apuntado solo. Ingresos, compras y personas atendidas, con gráficos de barras y un resumen."]
   ];
   const BASE = [
     ["Sin cruces", "Una sola agenda para todos: dos personas no toman la misma hora."],
@@ -1542,13 +1557,13 @@ document.querySelector("footer").innerHTML = `<div class="pie">
           <div class="vista"><b>¿A qué hora?</b><i class="ocupada">10:00</i><i>11:30</i><i class="elegida">15:00</i><i class="ocupada">16:00</i><i>17:30</i></div>
           <div class="vista qr"><b>Cita agendada</b><svg viewBox="0 0 21 21"><path fill-rule="evenodd" d="${celdas}"/></svg><span>Jueves · 15:00</span></div>
           <div class="vista panel"><b>Hoy</b><span class="cifras"><i><strong>8</strong>citas</i><i><strong>$96</strong>previsto</i></span><i><span>11:30 · Luis</span><span>Corte</span></i><i class="elegida"><span>15:00 · Andrés</span><span>Barba</span></i><i><span>17:30 · Kevin</span><span>Corte</span></i></div>
+          <div class="vista lector"><b>Lector QR</b><span class="visor"><svg viewBox="0 0 21 21"><path fill-rule="evenodd" d="${celdas}"/></svg><u></u></span><span class="leido"><strong>✓ Bienvenido, Andrés</strong>Código leído · 14:58</span></div>
           <div class="vista libro"><span class="xl-ventana"><s></s><s></s><s></s><b>Mi libro.xlsx</b></span>
             <span class="xl-cinta"><u>Inicio</u>Insertar · Fórmulas · Datos</span>
             <span class="xl-formula"><i>fx</i>=SUMA(D2:D200)</span>
             <span class="xl-hoja"><table><tr class="xl-letras"><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr class="xl-titulos"><th>1</th><td>Día</td><td>Detalle</td><td>Tipo</td><td>Valor</td></tr><tr><th>2</th><td>Lun</td><td>Corte · Luis</td><td>Ingreso</td><td class="mas">$8</td></tr><tr><th>3</th><td>Mar</td><td>Barba · Andrés</td><td>Ingreso</td><td class="mas">$6</td></tr><tr><th>4</th><td>Mié</td><td>Navajas</td><td>Compra</td><td class="menos">−$14</td></tr><tr><th>5</th><td>Jue</td><td>Corte · Kevin</td><td>Ingreso</td><td class="mas">$8</td></tr><tr><th>6</th><td>Vie</td><td>Tinte · Ana</td><td>Ingreso</td><td class="mas">$18</td></tr></table><span class="xl-grafico"><em>Ingresos por día</em><span class="xl-barras">${[["L",52],["M",64],["M",48],["J",70],["V",88],["S",100]].map(([d, h]) => `<u style="--h:${h}%"><em>${d}</em></u>`).join("")}</span></span></span>
             <span class="xl-resumen"><i><strong>$612</strong>ingresos</i><i><strong>$148</strong>compras</i><i><strong>$464</strong>te queda</i><i><strong>57</strong>personas</i></span>
             <span class="xl-pestanas"><u>Registro</u>Resumen<small>Datos de ejemplo</small></span></div>
-          <div class="vista llega"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg><b>Bienvenido, Andrés</b><span>Código leído · 14:58</span></div>
         </div>
         <ol class="bajada">${PASOS.map(([n, t, d], i) => `<li class="${i ? "" : "aqui"}"><small>${n}</small><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>
       </div>
