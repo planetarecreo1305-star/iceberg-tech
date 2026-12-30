@@ -685,6 +685,20 @@ div.vista.panel{justify-content:flex-start;padding-top:14cqw;background:#eef0f6;
 @media (hover:hover){.gesto:hover{translate:0 -8px;filter:brightness(1.06) drop-shadow(0 22px 26px rgba(0,15,30,.28))}}
 .gesto.apretado{scale:calc(var(--acerca,1) * .96);transition:scale .15s ease-out}
 .pantalla-negocio{touch-action:pan-y;cursor:grab}
+
+/* Video de bienvenida: pantalla completa y, al bajar, miniatura que sigue sonando */
+#bienvenida{position:fixed;inset:0;z-index:1000;background:#04070d;overflow:hidden;display:grid;place-items:center}
+#bienvenida video{width:100%;height:100%;object-fit:contain;display:block;min-height:0}
+#bienvenida .mandos{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;padding:0 16px}
+#bienvenida button{min-height:46px;padding:12px 24px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(20,30,40,.6);color:#fff;font:600 1rem var(--f);cursor:pointer}
+#bienvenida .tocar{position:absolute;left:0;right:0;margin:auto;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 62px);width:min(78vw,300px);padding:14px 22px;display:grid;gap:4px;background:#fff;color:#04070d;border:0;font-size:1.3rem;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#bienvenida .tocar[hidden]{display:none}
+#bienvenida .tocar small{font-size:.85rem;font-weight:400;color:#4a626e}
+#bienvenida.mini{inset:auto auto max(14px,env(safe-area-inset-bottom)) 14px;width:min(56vw,360px);aspect-ratio:16/9;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.45);animation:achica .35s cubic-bezier(.3,1.4,.5,1)}
+#bienvenida.mini .mandos{left:auto;right:6px;top:6px;bottom:auto;padding:0}
+#bienvenida.mini .entrar{min-height:32px;padding:5px 12px;font-size:.8rem}
+@keyframes achica{from{opacity:0;scale:1.3}}
+html.con-video{overflow:hidden}
 </style>
 </head>
 <body>
@@ -1610,6 +1624,41 @@ if (!quieto) {
       const i = botones.findIndex(b => b.getAttribute("aria-pressed") === "true");
       botones[(i + (d < 0 ? 1 : -1) + botones.length) % botones.length].click();
     });
+  }
+}
+
+// Bienvenida: el video se ve al entrar, con sonido; al bajar sigue en miniatura
+{
+  // siempre es lo primero que se ve: desde arriba, en cada entrada
+  if (!location.hash) {
+    history.scrollRestoration = "manual"; scrollTo({ top:0, behavior:"instant" });
+    const d = document.createElement("div"), raiz = document.documentElement;
+    d.id = "bienvenida"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Video de bienvenida de Iceberg Tech");
+    d.innerHTML = `<video src="img/bienvenida.mp4" poster="img/bienvenida.jpg" playsinline preload="auto"></video>
+      <button type="button" class="tocar"><span>Toca para entrar</span><small>Video con sonido</small></button>
+      <div class="mandos"><button type="button" class="entrar">Saltar</button></div>`;
+    document.body.append(d);
+    raiz.classList.add("con-video");
+    const v = d.querySelector("video"), tocar = d.querySelector(".tocar"), saltar = d.querySelector(".entrar");
+    const achicar = () => {
+      if (scrollY < 40 || v.paused) return;
+      d.classList.add("mini"); d.removeAttribute("role"); saltar.textContent = "Cerrar";
+      removeEventListener("scroll", achicar);
+    };
+    const cerrar = () => {
+      removeEventListener("scroll", achicar); raiz.classList.remove("con-video"); v.pause(); d.remove();
+    };
+    const sonando = () => { tocar.hidden = true; raiz.classList.remove("con-video"); };
+    // nunca arranca mudo: si el navegador no deja sonar solo, espera el toque
+    const reproducir = () => { v.muted = false; v.volume = 1; return v.play().then(sonando); };
+    tocar.onclick = () => reproducir().catch(() => { v.controls = true; sonando(); });
+    saltar.onclick = cerrar;
+    v.addEventListener("click", () => v.paused ? v.play() : v.pause());
+    v.addEventListener("ended", cerrar);
+    v.addEventListener("error", cerrar);
+    addEventListener("scroll", achicar, { passive:true });
+    tocar.focus();
+    reproducir().catch(() => {});
   }
 }
 
