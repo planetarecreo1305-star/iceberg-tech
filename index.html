@@ -302,7 +302,7 @@ nav ul{gap:20px;white-space:nowrap}
   .punta-txt{top:12vh}
   .punta-txt p{display:none}
   .tel{left:64%;top:35vh;height:31vh}
-  .hielo-svg{left:58%;width:150vw}
+  .hielo-svg{left:66%;width:102vw}
   .losa{height:34vh}
   .raices li span{display:none}
 }
@@ -478,6 +478,98 @@ nav .btn{white-space:nowrap;flex:none}
 @media (max-width:1040px) and (min-width:721px){nav ul{display:flex;gap:16px}}
 @media (max-width:820px){.serv{grid-template-columns:1fr}.tel{top:42vh;height:28vh}.punta-txt .acciones{margin-top:16px}.pie{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.sv{padding:24px}.sv ul{grid-template-columns:1fr}.panel.bloque{border-radius:0}}
+
+/* Persecución submarina: cada parte del cuerpo se mueve a su ritmo */
+.hielo-svg{pointer-events:none}
+.bicho{position:absolute;left:0;top:0;cursor:pointer;will-change:transform}
+.bicho svg{display:block;overflow:visible;translate:-50% -50%;filter:drop-shadow(0 6px 8px rgba(0,15,30,.25))}
+.oso svg{width:118px}.pingu svg{width:66px}
+.bicho g,.bicho ellipse{animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+.oso .brazo path,.oso .pata path{stroke-opacity:.4}
+.oso .tronco{animation-name:flotar;animation-duration:.9s}
+.punta-bufanda{transform-origin:140px 68px;animation:ondear .42s ease-in-out infinite alternate}
+.borla{transform-origin:93px 10px;animation:ondear .3s ease-in-out infinite alternate}
+@keyframes ondear{from{rotate:-9deg}to{rotate:11deg}}
+.oso .cabeza{transform-origin:138px 46px;animation-name:asentir;animation-duration:.9s;animation-delay:-.35s}
+.oso .oreja{transform-origin:152px 30px;animation-name:oreja;animation-duration:1.7s}
+.oso .cola{transform-origin:34px 52px;animation-name:colita;animation-duration:.45s}
+.oso .brazo{animation-name:brazo;animation-duration:.72s}
+.oso .codo{animation-name:codo;animation-duration:.72s;animation-delay:-.24s}
+.oso .pata{animation-name:patada;animation-duration:.6s}
+.oso .corva{animation-name:corva;animation-duration:.6s;animation-delay:-.2s}
+.oso .lejos .brazo,.oso .lejos .pata{animation-delay:-.72s}
+.oso .lejos .codo,.oso .lejos .corva{animation-delay:-.96s}
+.oso .ojo,.pingu .ojo{transform-box:fill-box;transform-origin:center;animation:parpadeo 3.4s linear infinite}
+.pingu .tronco{transform-origin:66px 34px;animation-name:cimbreo;animation-duration:.36s}
+.pingu .aleta{animation-name:aleteo;animation-duration:.27s}
+.pingu .aleta.lejos{animation-name:aleteolejos}
+.pingu .pie{animation-name:pataleo;animation-duration:.16s}
+.pingu .pie.lejos{animation-delay:-.16s}
+.estela{position:absolute;border-radius:50%;border:1px solid rgba(225,250,255,.8);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.85),transparent 50%);pointer-events:none;animation:estela 1.5s ease-out forwards}
+.bicho.salta svg{animation:pirueta .8s cubic-bezier(.3,.7,.3,1)}
+@keyframes flotar{from{translate:0 -3px}to{translate:0 4px}}
+@keyframes asentir{from{rotate:-7deg}to{rotate:6deg}}
+@keyframes oreja{0%,80%{rotate:0deg}100%{rotate:-18deg}}
+@keyframes colita{from{rotate:-12deg}to{rotate:16deg}}
+@keyframes brazo{from{rotate:-70deg}to{rotate:42deg}}
+@keyframes codo{from{rotate:4deg}to{rotate:62deg}}
+@keyframes patada{from{rotate:30deg}to{rotate:82deg}}
+@keyframes corva{from{rotate:-28deg}to{rotate:26deg}}
+@keyframes parpadeo{0%,93%,100%{scale:1 1}96%{scale:1 .1}}
+@keyframes cimbreo{from{rotate:-4deg}to{rotate:4deg}}
+@keyframes aleteo{from{rotate:-62deg}to{rotate:58deg}}
+@keyframes aleteolejos{from{rotate:-48deg}to{rotate:40deg}}
+@keyframes pataleo{from{rotate:-16deg}to{rotate:18deg}}
+@keyframes estela{from{opacity:.95;scale:.5}to{opacity:0;scale:1.6;translate:0 -54px}}
+@keyframes pirueta{to{rotate:360deg}}
+@media (max-width:820px){.oso svg{width:82px}.pingu svg{width:48px}}
+@media (prefers-reduced-motion:reduce){.bicho{display:none}}
+/* Las letras se escriben al ritmo del scroll */
+.tl{opacity:0}
+.tl.si{opacity:1}
+.tl.cursor{box-shadow:2px 0 0 #2aa9c9}
+
+/* El barquito: navega, choca con el iceberg, se hunde y vuelve a salir */
+.ruta{position:absolute;left:0;right:0;top:calc(64vh - 148px);height:150px;overflow:hidden;pointer-events:none}
+.barco{position:absolute;left:0;bottom:0;width:200px;pointer-events:auto;cursor:pointer;will-change:transform}
+.barco svg{display:block;width:100%;overflow:visible}
+.humo{transform-box:fill-box;transform-origin:center;opacity:0;animation:humo 2.4s ease-out infinite}
+@keyframes humo{0%{opacity:0;scale:.4}20%{opacity:.75}100%{opacity:0;scale:1.9;translate:-34px -26px}}
+@media (max-width:820px){.barco{width:124px}}
+@media (prefers-reduced-motion:reduce){.ruta{display:none}}
+
+/* La app de la portada: más pequeña, aparece y se va */
+.pieza.tel{top:24vh;height:32vh;border-width:4px;border-radius:24px;transition:opacity .6s,scale .6s cubic-bezier(.3,1.4,.5,1)}
+.pieza.tel.fuera{opacity:0;scale:.6}
+@media (max-width:820px){.pieza.tel{top:42vh;height:21vh}}
+
+/* Quién es quién en la persecución */
+.rotulo{position:absolute;left:0;top:0;padding:5px 13px;border-radius:99px;font:600 .85rem var(--f);white-space:nowrap;pointer-events:none;translate:-50% 0;box-shadow:0 6px 16px rgba(0,15,30,.35)}
+.rotulo.oso-r{background:#fff;color:#06131d}
+.rotulo.pingu-r{background:#9fe3ee;color:#06131d}
+.baja{max-width:min(470px,62vw);line-height:1.35}
+.baja b{display:block;font:700 clamp(.95rem,1.7vw,1.25rem) var(--serif);color:#fff;margin-bottom:4px}
+@media (max-width:820px){.rotulo{font-size:.72rem;padding:4px 9px}}
+@media (prefers-reduced-motion:reduce){.rotulo{display:none}}
+
+/* Todo se escribe: lo que no va con el scroll se teclea al aparecer */
+.tec .tl{opacity:0}
+.tec.va .tl{animation:teclea .28s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i) * var(--paso))}
+@keyframes teclea{from{opacity:0;translate:0 .35em}to{opacity:1;translate:0 0}}
+/* Microgestos */
+.tl{display:inline-block;transition:translate .25s cubic-bezier(.3,1.8,.5,1),color .25s}
+@media (hover:hover){
+  h1 .tl:hover,h2 .tl:hover,h3 .tl:hover{translate:0 -.14em;color:#2aa9c9}
+  button:not(.punto):hover,nav a:hover,footer a:hover,.ficha:hover,.sv li:hover,.flujo li:hover{translate:0 -3px}
+  button:hover svg,.ficha:hover svg,.sv li:hover svg,.flujo li:hover svg{rotate:-8deg;scale:1.18}
+}
+button,nav a,footer a,.ficha,.sv li,.flujo li{transition-property:translate,scale,transform,background-color,color,box-shadow,opacity;transition-duration:.3s;transition-timing-function:cubic-bezier(.3,1.7,.5,1)}
+button svg,.ficha svg,.sv li svg,.flujo li svg{transition:rotate .35s cubic-bezier(.3,2,.5,1),scale .35s}
+button:active,a.btn:active,.ficha:active,.sv li:active{scale:.94}
+.onda{position:fixed;z-index:999;width:14px;height:14px;margin:-7px;border-radius:50%;border:2px solid #2aa9c9;pointer-events:none;animation:onda .55s ease-out forwards}
+@keyframes onda{to{scale:5;opacity:0}}
+@media (prefers-reduced-motion:reduce){.onda{display:none}}
+.bicho{opacity:.72}
 </style>
 </head>
 <body>
@@ -558,7 +650,7 @@ const inmersion = `<header class="inmersion"><div class="escenario"><div class="
   <div class="cielo"></div><div class="mar"></div>
   <svg class="hielo-svg" viewBox="0 0 1000 2300" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d6de"/></linearGradient>
-    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdf0f7" stop-opacity=".75"/><stop offset=".5" stop-color="#3f93ab" stop-opacity=".45"/><stop offset="1" stop-color="#0b3346" stop-opacity=".1"/></linearGradient></defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccfdb" stop-opacity=".78"/><stop offset=".5" stop-color="#2c6a83" stop-opacity=".72"/><stop offset="1" stop-color="#0b3346" stop-opacity=".6"/></linearGradient></defs>
     <path fill="url(#g1)" d="M250 640 L360 520 L410 540 L520 300 L575 410 L630 380 L790 640 Z"/>
     <path fill="#8fb8c6" opacity=".55" d="M520 300 L545 640 L410 640 L465 470 Z M630 380 L680 640 L790 640 Z"/>
     <path fill="url(#g2)" d="M250 640 L790 640 L930 880 L870 1180 L960 1450 L780 1800 L620 2180 L470 2250 L300 1900 L110 1620 L170 1270 L60 1010 Z"/>
@@ -573,7 +665,7 @@ const inmersion = `<header class="inmersion"><div class="escenario"><div class="
   <div class="hondo" style="top:172vh"><h2>Bajo el agua</h2>
     <ul class="raices"><li>Pedidos<span>llegan ordenados</span></li><li>Citas<span>sin cruces</span></li><li>Pagos<span>con comprobante</span></li><li>Paneles<span>para decidir</span></li><li>Respaldos<span>cada día</span></li></ul></div>
   <img class="pieza losa" src="img/brain-2.jpg" alt="Panel Manhattan" style="right:8vw;top:178vh">
-</div><span class="baja">Desliza para sumergirte</span></div></header>`;
+</div><span class="baja"><b>El oso es la tecnología futurista: quiere comerse tu negocio.</b>Desliza y mira cómo ponerla de tu lado.</span></div></header>`;
 const portada = `<section class="portada bloque oscuro"><h2>Míralo en 22 segundos</h2>
   <div class="video"><video src="img/video.mp4" poster="img/poster.jpg" autoplay muted loop playsinline controls></video></div>
   <div class="acciones"><a class="btn solido" data-wa="Hola, quiero agendar una reunión.">Agenda una reunión</a><a class="btn" style="color:#fff;border-color:#8aa5b8" href="#catalogo">Ver catálogo</a></div>
@@ -913,24 +1005,9 @@ const h1 = document.querySelector(".punta-txt h1"), em = h1.querySelector("em");
 if (!quieto) {
   const primera = document.createElement("span"); primera.textContent = h1.firstChild.textContent; h1.firstChild.replaceWith(primera);
   partir(primera); primera.classList.add("viva");
-  const letras = new IntersectionObserver(es => es.forEach(x => {
-    if (!x.isIntersecting) return;
-    x.target.classList.remove("porletra"); x.target.classList.add("viva"); letras.unobserve(x.target);
-  }), { threshold:.4 });
-  titulos.forEach(t => { partir(t); t.classList.add("porletra"); letras.observe(t); });
+  partir(em); em.classList.add("viva");
 }
 
-// Párrafos, listas y textos de tarjetas: palabra por palabra
-if (!quieto) {
-  const leer = new IntersectionObserver(es => es.forEach(x => {
-    if (x.isIntersecting) { x.target.classList.remove("oculto"); leer.unobserve(x.target); }
-  }), { rootMargin:"0px 0px -5% 0px" });
-  document.querySelectorAll(".punta-txt p, .hondo p, .frase, #proceso li p, #proceso li h3, .capa h3, .capa p, .ficha b, .ficha > span:not(.foto), .ficha-servicio p").forEach(el => {
-    if (el.children.length) return;
-    el.innerHTML = el.textContent.split(" ").map((w, i) => `<span class="palabra" style="--i:${Math.min(i, 24)}">${w}</span>`).join(" ");
-    el.classList.add("oculto"); leer.observe(el);
-  });
-}
 
 // Mar vivo: burbujas, témpanos, segunda ola y el hielo que responde
 if (!quieto) {
@@ -940,12 +1017,146 @@ if (!quieto) {
     b.className = "burbuja"; b.style.cssText = `left:${(i * 37) % 100}%;top:${110 + (i * 53) % 125}vh;width:${t}px;height:${t}px;animation-duration:${6 + i % 7}s;animation-delay:-${i % 9}s`;
     mundo.append(b);
   }
-  [[4, 90, 9], [46, 54, 13], [86, 120, 11]].forEach(([x, w, t]) => {
-    const p = document.createElement("span"); p.className = "tempano"; p.style.cssText = `left:${x}%;--w:${w}px;--t:${t}s`; mundo.append(p);
+  [[43, 90, 9], [54, 54, 13], [86, 120, 11]].forEach(([x, w, t]) => {
+    const p = document.createElement("span"); p.className = "tempano"; p.style.cssText = `left:${x}%;--w:${w}px;--t:${t}s`; mundo.querySelector(".tel").before(p);
   });
   const hielo = mundo.querySelector(".hielo-svg");
   addEventListener("pointermove", e => hielo.style.setProperty("--giro", (e.clientX / innerWidth - .5) * 4 + "deg"), { passive:true });
   addEventListener("scroll", () => hielo.style.setProperty("--zoom", 1 + .14 * Math.min(1, scrollY / (inm.offsetHeight || 1))), { passive:true });
+}
+
+// Un oso persigue a un pingüino: por la cima, al agua y alrededor del hielo sumergido
+if (!quieto) {
+  const crear = (clase, nombre, dibujo) => {
+    const d = document.createElement("div");
+    d.className = "bicho " + clase; d.setAttribute("role", "img"); d.setAttribute("aria-label", nombre); d.innerHTML = dibujo;
+    mundo.querySelector(".hielo-svg").before(d); return d;
+  };
+  // Extremidades con dos tramos (hombro y codo) para que el nado se doble como en la vida real
+  const brazo = (x, y) => `<g transform="translate(${x} ${y})"><g class="brazo"><path d="M-12 -4 C-15 10 -10 20 -8 26 L9 25 C12 15 14 5 11 -5Z"/><g transform="translate(0 23)"><g class="codo"><path d="M-9 -3 C-10 8 -10 16 -8 21 C-4 28 14 28 17 22 C16 17 10 17 9 13 C9 7 9 2 8 -3Z"/><path d="M3 24 v3 M8 24 v3 M13 23 v3" fill="none"/></g></g></g></g>`;
+  const pata = (x, y) => `<g transform="translate(${x} ${y})"><g class="pata"><path d="M-15 -6 C-17 10 -10 20 -7 25 L10 23 C16 12 17 2 12 -8Z"/><g transform="translate(1 22)"><g class="corva"><path d="M-8 -3 C-9 8 -9 15 -7 20 C-2 27 17 26 19 20 C16 16 11 16 9 11 C9 6 9 2 8 -3Z"/></g></g></g></g>`;
+  const oso = crear("oso", "Oso polar nadando", `<svg viewBox="0 0 200 110">
+    <defs><linearGradient id="pelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".65" stop-color="#f1ead8"/><stop offset="1" stop-color="#c9c6b6"/></linearGradient></defs>
+    <g class="tronco" stroke="#6f8b96" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+      <g class="lejos" fill="#d5d0c0">${pata(50, 64)}${brazo(122, 64)}</g>
+      <g class="cola"><path d="M36 46 C24 42 20 50 27 56 C32 59 38 56 39 52Z" fill="url(#pelo)"/></g>
+      <path fill="url(#pelo)" d="M32 52 C32 32 54 24 74 28 C86 30 94 33 108 30 C126 26 140 34 148 40 L150 62 C140 74 122 80 102 79 C86 78 76 74 62 77 C44 80 32 68 32 52Z"/>
+      <path d="M52 40 C62 34 74 36 80 40 M112 38 C122 36 130 40 134 45" fill="none" stroke-opacity=".35"/><path d="M40 40 C52 29 66 28 78 31 C90 34 100 33 112 31" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".9"/><path d="M44 70 C58 78 70 72 84 74 C102 78 126 76 142 64 C134 76 120 80 102 79 C86 78 76 74 62 77 C54 78 48 75 44 70Z" fill="#aebfc4" stroke="none" opacity=".6"/>
+      <g class="cabeza"><g class="oreja"><path d="M148 34 C145 22 158 20 160 31Z" fill="url(#pelo)"/></g>
+        <path fill="url(#pelo)" d="M132 40 C138 28 154 27 164 35 C172 40 184 42 192 47 C197 52 194 59 186 60 C176 62 168 64 160 67 C148 72 136 66 134 56Z"/>
+        <path d="M151 32 C149 26 155 25 157 30Z" fill="#d9b9ae" stroke="none"/><path d="M172 46 C182 45 192 47 196 52 C194 59 186 60 176 62 C170 58 169 50 172 46Z" fill="#e6dfcc" stroke="none"/><ellipse cx="192.5" cy="49" rx="5" ry="4" fill="#17303c" stroke="none"/><circle cx="194" cy="47.5" r="1.2" fill="#fff" stroke="none"/><path d="M160 39 q6 -3 11 0" fill="none"/><ellipse class="ojo" cx="166" cy="44" rx="2.8" ry="3" fill="#17303c" stroke="none"/><circle cx="167" cy="43" r=".9" fill="#fff" stroke="none"/>
+        <path d="M188 58 C182 57 178 60 172 59" fill="none"/></g>
+      <g class="bufanda"><path d="M134 34 C142 44 143 58 137 72 L147 70 C153 58 152 44 144 33Z" fill="#1d8fae" stroke="#0f5e75"/><path d="M137 44 l12 -2 M139 56 l11 0 M137 66 l11 -2" stroke="#dff6fb" stroke-width="2.4" fill="none"/><g class="punta-bufanda"><path d="M138 66 C124 68 110 62 94 70 C104 72 108 80 122 77 C130 76 136 74 142 70Z" fill="#1d8fae" stroke="#0f5e75"/><path d="M96 70 l-8 1 M100 72 l-8 5" stroke="#1d8fae" stroke-width="2.4" fill="none"/></g></g>
+      <g fill="url(#pelo)">${pata(58, 68)}${brazo(130, 66)}</g>
+    </g></svg>`);
+  const pie = (clase, y) => `<g transform="translate(22 ${y})"><g class="pie ${clase}"><path d="M2 -2 L-15 -5 L-11 0 L-17 3 L-10 4 L-13 9 L3 3Z" fill="#f29b2c"/></g></g>`;
+  const pingu = crear("pingu", "Pingüino nadando", `<svg viewBox="0 0 132 70">
+    <defs><linearGradient id="lomo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5d74"/><stop offset=".45" stop-color="#122a3a"/><stop offset="1" stop-color="#0a1a26"/></linearGradient></defs>
+    <g class="tronco">
+      ${pie("lejos", 34)}
+      <g transform="translate(68 24)"><g class="aleta lejos"><path d="M-6 0 C-14 -12 -26 -20 -36 -20 C-28 -10 -16 0 2 6Z" fill="#081620"/></g></g>
+      <path d="M14 36 C28 20 52 12 80 14 C96 15 108 20 114 28 C118 34 116 40 108 45 C92 56 66 59 46 52 C32 48 22 42 14 36Z" fill="url(#lomo)" stroke="#dff7fc" stroke-width="1.2"/>
+      <path d="M32 44 C54 40 76 40 90 34 C98 30 106 34 108 42 C94 55 66 58 48 52 C40 50 36 47 32 44Z" fill="#fbfdfe"/>
+      <path d="M94 33 C98 26 108 26 112 31 C108 37 100 39 94 33Z" fill="#f4b73c"/>
+      <path d="M24 34 C40 22 62 17 86 19" fill="none" stroke="#8fc3da" stroke-width="2.6" stroke-linecap="round" opacity=".8"/><circle cx="103" cy="25" r="5" fill="#fff"/><circle class="ojo" cx="104.5" cy="25" r="2.8" fill="#0a1a26"/><circle cx="105.6" cy="23.8" r="1" fill="#fff"/><ellipse cx="99" cy="34" rx="4" ry="2.4" fill="#f08a7a" opacity=".75"/><g class="gorro"><path d="M88 17 C92 6 108 6 113 20 C104 15 96 15 88 17Z" fill="#1d8fae" stroke="#0f5e75"/><path d="M88 17 C96 14 105 15 113 20" fill="none" stroke="#dff6fb" stroke-width="3" stroke-linecap="round"/><g class="borla"><path d="M93 10 C84 6 76 8 72 4" fill="none" stroke="#1d8fae" stroke-width="3" stroke-linecap="round"/><circle cx="71" cy="4" r="4" fill="#f4fbfd"/></g></g>
+      <path d="M113 26 C121 27 127 30 131 33 C124 34 119 37 112 37Z" fill="#f29b2c"/><path d="M113 32 L127 33" stroke="#9a5a10" stroke-width="1" fill="none"/>
+      ${pie("", 40)}
+      <g transform="translate(70 36)"><g class="aleta"><path d="M-2 -6 C-14 -2 -30 8 -42 22 C-26 21 -8 14 9 2 C9 -4 4 -8 -2 -6Z" fill="#14303f" stroke="#cdeef6" stroke-width="1"/></g></g>
+    </g></svg>`);
+  // Solo bajo el agua: dan vueltas por lo que se ve del hielo sumergido
+  const posicion = (t, m) => {
+    const esc = inm.querySelector(".escenario"), alto = esc.clientHeight, ancho = m.width;
+    const vista = esc.getBoundingClientRect().top - m.top;
+    const techo = Math.max(alto * .64 + 90, vista + alto * .2), suelo = vista + alto * .8;
+    const giro = t / 15 * Math.PI * 2, rx = ancho * .5 - 90;
+    return { x:ancho * .5 + Math.cos(giro) * rx, y:(techo + suelo) / 2 + Math.sin(giro * 2) * (suelo - techo) * .42 };
+  };
+  const mover = (el, t, m) => {
+    // avanza a impulsos: acelera con la brazada y luego planea
+    const u = t + Math.sin(t * 5.2) * .055;
+    const p = posicion(u, m), q = posicion(u + .12, m), dx = q.x - p.x;
+    const meta = Math.abs(dx) < 1.5 ? (el.meta || 1) : Math.sign(dx); el.meta = meta;
+    el.sx = el.sx === undefined ? meta : el.sx + (meta - el.sx) * .09;
+    const angulo = Math.max(-38, Math.min(38, Math.atan2(q.y - p.y, Math.abs(dx) + 8) * 57));
+    el.ang = el.ang === undefined ? angulo : el.ang + (angulo - el.ang) * .07;
+    const ancho = Math.sign(el.sx || 1) * Math.max(.22, Math.abs(el.sx)), dir = meta;
+    el.style.transform = `translate(${p.x}px,${p.y}px) scaleX(${ancho}) rotate(${el.ang}deg)`;
+    const mitad = el.rotulo.offsetWidth / 2 + 8, bajo = el.firstElementChild.clientHeight * .5 + 6;
+    el.rotulo.style.transform = `translate(${Math.min(m.width - mitad, Math.max(mitad, p.x))}px,${p.y + (el === oso ? -bajo - 22 : bajo)}px)`;
+    el.burbuja = (el.burbuja || 0) + 1;
+    if (el.burbuja % 6 === 0) {
+      const b = document.createElement("span"), d = 4 + el.burbuja % 24 / 2;
+      b.className = "estela"; b.style.cssText = `left:${p.x - dir * 70}px;top:${p.y}px;width:${d}px;height:${d}px`;
+      mundo.querySelector(".hielo-svg").before(b); b.addEventListener("animationend", () => b.remove());
+    }
+  };
+  [[oso, "Tecnología futurista", "oso-r"], [pingu, "Tu negocio", "pingu-r"]].forEach(([el, texto, clase]) => {
+    el.rotulo = document.createElement("span"); el.rotulo.className = "rotulo " + clase; el.rotulo.textContent = texto;
+    mundo.querySelector(".punta-txt").before(el.rotulo);
+  });
+  let reloj = 0, antes = 0, prisa = 0;
+  const correr = ahora => {
+    requestAnimationFrame(correr);
+    const paso = Math.min(.05, (ahora - antes) / 1000); antes = ahora;
+    if (inm.getBoundingClientRect().bottom < 0) return;
+    prisa = Math.max(0, prisa - paso); reloj += paso * (prisa ? 2.4 : 1);
+    const m = mundo.getBoundingClientRect();
+    mover(pingu, reloj, m); mover(oso, reloj - 1.15 - Math.sin(reloj * .7) * .35, m);
+  };
+  requestAnimationFrame(correr);
+  [pingu, oso].forEach(el => el.addEventListener("click", () => {
+    prisa = 2.5; el.classList.remove("salta"); void el.offsetWidth; el.classList.add("salta");
+    avisar(el === pingu ? "¡Nada, pingüino!" : "¡Casi lo alcanza!", "★");
+  }));
+}
+
+// Un transatlántico pequeño de cuatro chimeneas contra el iceberg
+if (!quieto) {
+  const ruta = document.createElement("div");
+  ruta.className = "ruta";
+  const chimeneas = [46, 66, 86, 106].map((x, i) => `<path d="M${x} 46 l3 -20 h10 l-1 20z" fill="#d9a35b"/><path d="M${x + 3} 26 h10 l-.3 6 h-10.6z" fill="#14232e"/><circle class="humo" cx="${x + 6}" cy="20" r="5" fill="#8fa3ad" style="animation-delay:-${i * .6}s"/>`).join("");
+  ruta.innerHTML = `<div class="barco" role="img" aria-label="Barco de cuatro chimeneas"><svg viewBox="0 0 170 78">
+    <path d="M16 36 V12 M150 40 V14 M16 14 L46 34 M150 16 L116 34" stroke="#3d535f" stroke-width="1.2" fill="none"/>
+    ${chimeneas}
+    <path d="M36 46 h98 v11 h-98z" fill="#f6f1e4"/><path d="M28 55 h116 v8 h-116z" fill="#fbf8ef"/>
+    <path d="M42 51 h86 M36 59 h102" stroke="#44606e" stroke-width="2" stroke-dasharray="3 4"/>
+    <path d="M6 61 H162 L150 78 H18Z" fill="#14232e"/><path d="M12 70 H156 L150 78 H18Z" fill="#8e3b32"/><path d="M7 62.500 H161" stroke="#d9a35b" stroke-width="1.5"/>
+    <path d="M22 66.500 H146" stroke="#ffd98a" stroke-width="2" stroke-dasharray="2 5"/></svg></div>`;
+  mundo.querySelector(".punta-txt").before(ruta);
+  const barco = ruta.firstElementChild, hielo = mundo.querySelector(".hielo-svg");
+  const suave = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2, tramo = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  let inicio = null;
+  const navegar = ahora => {
+    requestAnimationFrame(navegar);
+    if (inm.getBoundingClientRect().bottom < 0) return;
+    inicio ??= ahora;
+    const t = ((ahora - inicio) / 1000) % 22, m = mundo.getBoundingClientRect(), h = hielo.getBoundingClientRect(), ancho = barco.offsetWidth;
+    const choque = h.left - m.left + h.width * .27 - ancho * .92;
+    const x = -ancho + (choque + ancho) * suave(tramo(t, 0, 12));
+    const golpe = t > 12 && t < 13 ? Math.sin((t - 12) * 38) * 5 * (13 - t) : 0;
+    const hunde = suave(tramo(t, 13.500, 20));
+    barco.style.transform = `translate(${x - golpe * 1.500}px,${Math.sin(t * 2.400) * 2 + hunde * ancho * .8}px) rotate(${golpe * .7 + hunde * 34}deg)`;
+    barco.style.opacity = tramo(t, 0, .8);
+  };
+  requestAnimationFrame(navegar);
+  barco.addEventListener("click", () => avisar("¡Iceberg a la vista!", "!"));
+}
+
+// Tus apps se turnan en el teléfono de la portada
+if (!quieto) {
+  const tel = mundo.querySelector(".tel");
+  const APPS = [["amaria-1", "Pedidos de Amaría"], ["barberia-1", "Citas de la barbería"], ["camino-1", "Mi Camino"], ["hambre-1", "Qué Hambre"]];
+  APPS.forEach(([f]) => new Image().src = `img/${f}.jpg`);
+  let turno = 0;
+  setInterval(() => {
+    if (document.hidden || inm.getBoundingClientRect().bottom < 0) return;
+    tel.classList.add("fuera");
+    setTimeout(() => {
+      const [f, nombre] = APPS[++turno % APPS.length];
+      tel.src = `img/${f}.jpg`; tel.alt = "App: " + nombre;
+      tel.decode().catch(() => {}).then(() => tel.classList.remove("fuera"));
+    }, 900);
+  }, 4200);
 }
 
 // Sonda: cuántos metros llevas bajando
@@ -1016,6 +1227,87 @@ document.querySelector("footer").innerHTML = `<div class="pie">
   <div><b>Ubicación</b>Ecuador</div>
   <div><b>Contacto</b>${enlace("", "Escríbeme por WhatsApp", "Hola, quiero información.")}</div></div>
   <p style="margin-top:28px">Las pantallas muestran datos de ejemplo.</p>`;
+
+// Escritura: cada texto se teclea según lo que has bajado
+if (!quieto) {
+  const BLOQUES = ".hondo h2, .hondo p, .raices li, main h2, main h3, main section p, .sv li, .sv dt, .sv dd, .ficha > b, .ficha > span:not(.foto), .flujo li, footer .pie > div, footer > p";
+  const FUERA = ".cel, .quiz, .relato, .paso, output, dialog, .dato, .punta-txt, .pestanas, .btn, button:not(.ficha)";
+  const textos = [...document.querySelectorAll(BLOQUES)].filter(el => !el.closest(FUERA)).map(el => {
+    el.classList.remove("porletra", "viva");
+    const nodos = [], paseo = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (paseo.nextNode()) { const n = paseo.currentNode; if (n.textContent.trim() && !n.parentElement.closest("a, svg")) nodos.push(n); }
+    const letras = [];
+    nodos.forEach(n => {
+      const trozo = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(palabra => {
+        if (!palabra.trim()) return trozo.append(palabra);
+        const p = document.createElement("span"); p.className = "pal";
+        [...palabra].forEach(c => { const l = document.createElement("span"); l.className = "tl"; l.textContent = c; p.append(l); letras.push(l); });
+        trozo.append(p);
+      });
+      n.replaceWith(trozo);
+    });
+    return { el, letras, hechas:0 };
+  }).filter(t => t.letras.length);
+  let cola = false;
+  const escribir = () => {
+    cola = false;
+    const alto = innerHeight, fondo = scrollY + alto >= document.documentElement.scrollHeight - 4;
+    textos.forEach(t => {
+      const r = t.el.getBoundingClientRect(); if (!r.height) return;
+      const k = fondo && r.top < alto ? 1 : Math.min(1, Math.max(0, (alto * .96 - r.top) / (alto * .3)));
+      const n = Math.round(k * t.letras.length); if (n === t.hechas) return;
+      for (let i = Math.min(n, t.hechas); i < Math.max(n, t.hechas); i++) t.letras[i].classList.toggle("si", i < n);
+      t.letras[t.hechas - 1]?.classList.remove("cursor");
+      if (n && n < t.letras.length) t.letras[n - 1].classList.add("cursor");
+      t.hechas = n;
+    });
+  };
+  const pedir = () => { if (!cola) { cola = true; requestAnimationFrame(escribir); } };
+  addEventListener("scroll", pedir, { passive:true });
+  addEventListener("resize", pedir);
+  addEventListener("click", () => setTimeout(pedir, 60));
+  pedir();
+}
+
+// Lo demás (menú, botones, rótulos, respuestas) también se teclea
+if (!quieto) {
+  const NO = ".pal, .tec, .sonda, .onda, svg, script, style, noscript, textarea, select, video";
+  const ver = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.querySelectorAll(":scope > .tec").forEach(t => t.classList.add("va")); ver.unobserve(e.target); }
+  }));
+  const preparar = raiz => {
+    const nodos = [], paseo = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    let n = raiz.nodeType === 3 ? raiz : paseo.nextNode();
+    for (; n; n = paseo.nextNode()) if (n.textContent.trim() && n.parentElement && !n.parentElement.closest(NO)) nodos.push(n);
+    nodos.forEach(n => {
+      const padre = n.parentElement, caja = document.createElement("t-c");
+      let i = 0;
+      caja.className = "tec";
+      n.textContent.split(/(\s+)/).forEach(palabra => {
+        if (!palabra.trim()) return caja.append(palabra);
+        const p = document.createElement("t-p"); p.className = "pal";
+        [...palabra].forEach(c => { const l = document.createElement("t-l"); l.className = "tl"; l.textContent = c; l.style.setProperty("--i", i++); p.append(l); });
+        caja.append(p);
+      });
+      caja.style.setProperty("--paso", Math.min(32, 1100 / i) + "ms");
+      if (padre.matches("button, a") && !padre.hasAttribute("aria-label")) padre.setAttribute("aria-label", padre.textContent.trim());
+      n.replaceWith(caja);
+      ver.observe(padre);
+    });
+  };
+  preparar(document.body);
+  new MutationObserver(cambios => cambios.forEach(c => c.addedNodes.forEach(x => {
+    if (x.isConnected && (x.nodeType === 3 || x.nodeType === 1)) preparar(x);
+  }))).observe(document.body, { childList:true, subtree:true });
+
+  // Cada toque deja una onda; en los títulos, las letras hacen la ola
+  addEventListener("pointerdown", e => {
+    const o = document.createElement("i"); o.className = "onda"; o.style.left = e.clientX + "px"; o.style.top = e.clientY + "px";
+    document.body.append(o); setTimeout(() => o.remove(), 600);
+    e.target.closest?.("h1, h2, h3")?.querySelectorAll(".tl, .let").forEach((l, i) => l.animate([{ translate:"0 0" }, { translate:"0 -.22em" }, { translate:"0 0" }], { duration:420, delay:i * 18, easing:"ease-out" }));
+  }, { passive:true });
+}
 
 // El reflejo del cristal sigue al dedo o al cursor
 addEventListener("pointermove", e => {
