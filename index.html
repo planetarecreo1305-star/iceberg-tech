@@ -863,11 +863,26 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #travesia .hito h2 em{font-style:normal;display:block;color:var(--c,#2f5b75)}
 #travesia .hito p{font-size:clamp(.98rem,1.25vw,1.1rem);line-height:1.5;color:#46586a}
 #travesia .hito .btn{margin-top:16px;background:#14202c;color:#fff;border-color:#14202c}
-#travesia .rumbo{position:absolute;left:50%;bottom:12px;translate:-50% 0;font-size:.82rem;white-space:nowrap;color:#fff;text-shadow:0 1px 6px #06202c;transition:opacity .3s}
+#travesia .rumbo{position:absolute;left:50%;bottom:88px;translate:-50% 0;font-size:.82rem;white-space:nowrap;color:#fff;text-shadow:0 1px 6px #06202c;transition:opacity .3s}
+#travesia .hito h2{font-size:clamp(1.9rem,3.5vw,3.2rem);letter-spacing:-.02em}
+#travesia .fichas path,#travesia .micro path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#travesia .micro{position:absolute;inset:0;pointer-events:none}
+#travesia .micro i{position:absolute;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.78);border:1px solid #fff;
+  box-shadow:0 14px 30px rgba(16,50,74,.18);opacity:0;scale:0;rotate:-60deg;transition:opacity .25s,scale .25s,rotate .25s}
+#travesia .micro svg{width:32px;height:32px}
+#travesia .micro path{stroke:var(--c,#2f5b75)}
+#travesia .micro.ver i{opacity:1;scale:1;rotate:0deg;transition:opacity .4s,scale .7s cubic-bezier(.2,1.6,.35,1),rotate .7s cubic-bezier(.2,1.6,.35,1);transition-delay:calc(.4s + var(--i) * .18s);
+  animation:flota-ficha 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * -1.2s)}
+@keyframes flota-ficha{50%{translate:0 -14px}}
+#travesia .micro i:nth-child(1){right:7%;top:17%}#travesia .micro i:nth-child(2){right:20%;top:31%}#travesia .micro i:nth-child(3){right:6%;top:45%}
+#travesia .micro.der i:nth-child(1){right:auto;left:7%;top:17%}#travesia .micro.der i:nth-child(2){right:auto;left:20%;top:31%}#travesia .micro.der i:nth-child(3){right:auto;left:6%;top:45%}
 @media (orientation:portrait){
+  #travesia .micro i{width:46px;height:46px;border-radius:15px}#travesia .micro svg{width:24px;height:24px}
+  #travesia .micro i:nth-child(n){left:auto;right:14px;top:36%}
+  #travesia .micro i:nth-child(2){right:26px;top:45%}#travesia .micro i:nth-child(3){right:12px;top:54%}
   #travesia .hito{top:calc(env(safe-area-inset-top) + 74px);width:auto}
   #travesia .hito.izq{left:18px;right:18px}#travesia .hito.der{left:18px;right:18px}
-  #travesia .hito h2{font-size:1.6rem;margin-bottom:8px}
+  #travesia .hito h2{font-size:2rem;margin-bottom:8px}
   #travesia .hito p{font-size:.95rem;line-height:1.42}
 }
 @media (prefers-reduced-motion:reduce){
@@ -876,6 +891,55 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   #travesia .hito{position:static;opacity:1;visibility:visible;transform:none;width:auto;margin:22px 18px}
   #travesia svg *{animation:none !important}
 }
+
+/* Historia del barco: letras grandes que se escriben, sin cuadros */
+#travesia .hito{width:min(540px,41vw);--g1:#1d4ed8;--g2:#8b3fd9;transform:none;filter:none;
+  text-shadow:0 0 14px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.9)}
+#travesia .hito.der{--g1:#c2410c;--g2:#be185d}
+#travesia .hito[data-de="0.63"]{--g1:#0369a1;--g2:#4f46e5}
+#travesia .hito[data-de="0.86"]{--g1:#047857;--g2:#0e7490}
+#travesia .hito.izq,#travesia .hito.der{transform:translateY(12px)}
+#travesia .hito.ver{transform:none}
+#travesia .hito:not(.ver){transform:translateY(-22px)}
+#travesia .hito:not(.ver) .btn{visibility:hidden;transition:none}
+#travesia .hito h2{font-size:clamp(2.6rem,5.1vw,4.7rem);font-weight:800;line-height:1.02;letter-spacing:-.025em;margin-bottom:16px}
+#travesia .hito h2 span[aria-hidden],#travesia .hito h2 em{display:block;font-style:normal}
+#travesia .hito p{font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.4;font-weight:550;color:#14293d}
+#travesia .tv-w{display:inline-block;white-space:nowrap}
+#travesia .tv-l{display:inline-block;opacity:0}
+#travesia h2 .tv-l,#travesia .fichas .tv-l{color:var(--g1);color:color-mix(in oklab,var(--g1),var(--g2) var(--k))}
+#travesia .hito.ver .tv-l{animation:escribir .32s cubic-bezier(.32,.72,0,1) var(--t) both,pluma .09s steps(1) var(--t)}
+@keyframes escribir{from{opacity:0;transform:translateY(.3em) scale(1.3)}to{opacity:1;transform:none}}
+@keyframes pluma{0%,100%{box-shadow:.08em 0 0 var(--g2)}}
+#travesia .fichas{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+#travesia .fichas li,#travesia .hito.der .fichas li{display:flex;align-items:center;gap:12px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;
+  font-size:clamp(1.2rem,1.9vw,1.7rem);font-weight:750;opacity:1;transform:none;transition:none}
+#travesia .fichas svg{width:1.15em;height:1.15em;padding:0;background:none;box-shadow:none;border-radius:0;flex:none;opacity:0;scale:.3}
+#travesia .fichas path{stroke:var(--g1);stroke-width:2}
+#travesia .hito.ver .fichas svg{opacity:1;scale:1;transition:opacity .3s var(--t),scale .5s cubic-bezier(.34,1.5,.5,1) var(--t)}
+#travesia .hito .btn{margin-top:20px;text-shadow:none;font-size:1.05rem;background:linear-gradient(100deg,var(--g1),var(--g2));border:0;color:#fff;box-shadow:0 10px 24px rgba(12,30,48,.28)}
+#travesia .micro i{width:auto;height:auto;background:none;border:0;box-shadow:none;border-radius:0;rotate:0deg;scale:.3}
+#travesia .micro svg{width:52px;height:52px;filter:drop-shadow(0 0 10px rgba(255,255,255,.95))}
+#travesia .micro path{stroke:var(--c,#2f5b75);stroke-width:1.5}
+#travesia .micro.ver i{scale:1;transition:opacity .45s,scale .8s cubic-bezier(.34,1.45,.5,1);transition-delay:calc(.5s + var(--i) * .16s);animation-duration:5s}
+#travesia .franja{position:absolute;left:0;right:0;bottom:20px;overflow:hidden}
+#travesia .franja>div{display:flex;width:max-content;white-space:nowrap;animation:correr 34s linear infinite}
+#travesia .franja span{padding:0 26px;font-weight:750;font-size:1.1rem;color:#d7f3f8}
+#travesia .franja span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 14px 3px 0;background:#9fe3ee}
+@keyframes correr{to{transform:translateX(-50%)}}
+#travesia.fuera-vista .franja>div{animation-play-state:paused}
+#travesia .rumbo{bottom:58px}
+@media (orientation:portrait){
+  #travesia .hito{width:auto}
+  #travesia .hito.izq,#travesia .hito.der{left:16px;right:16px}
+  #travesia .hito h2{font-size:clamp(2.3rem,11.5vw,3.2rem);margin-bottom:10px}
+  #travesia .hito p{font-size:1.08rem}
+  #travesia .fichas{gap:5px;margin-top:10px}#travesia .fichas li,#travesia .hito.der .fichas li{font-size:1.2rem}
+  #travesia .micro svg{width:34px;height:34px}
+  #travesia .micro i:nth-child(1){top:50%}#travesia .micro i:nth-child(2){top:56%}#travesia .micro i:nth-child(3){top:62%}
+  #travesia .franja{bottom:8px}#travesia .franja span{font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){#travesia .tv-l,#travesia .fichas svg{opacity:1 !important;scale:1 !important;animation:none !important}#travesia .franja{display:none}}
 </style>
 </head>
 <body>
@@ -1902,8 +1966,32 @@ addEventListener("pointermove", e => {
 
 // Travesía 2D: el barco se aleja hacia el iceberg, lo esquiva y sigue
 {
-  const hito = (lado, desde, hasta, titulo, resalte, texto, extra = "", color = "") =>
-    `<div class="hito ${lado}" data-de="${desde}" data-a="${hasta}" style="${color}"><h2>${titulo}<em>${resalte}</em></h2><p>${texto}</p>${extra}</div>`;
+  // Iconos de línea para las fichas y los objetos que flotan
+  const trazos = {
+    chat:"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5", cuaderno:"M6 3h12v18H6z M3 7h5 M3 12h5 M3 17h5 M11 8h4 M11 12h4",
+    memoria:"M12 5a4 4 0 0 0-7 3 4 4 0 0 0 0 7 4 4 0 0 0 7 4 4 4 0 0 0 7-4 4 4 0 0 0 0-7 4 4 0 0 0-7-3z M12 5v14",
+    ancla:"M12 7v14 M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M8 11h8 M4 14c0 4 4 7 8 7s8-3 8-7", tienda:"M4 10h16v10H4z M3 10l2-6h14l2 6 M10 20v-6h4v6",
+    brujula:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M15.5 8.5l-2 5-5 2 2-5z", chip:"M7 7h10v10H7z M10 10h4v4h-4z M9 3v4 M15 3v4 M9 17v4 M15 17v4 M3 9h4 M3 15h4 M17 9h4 M17 15h4",
+    engrane:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2",
+    orden:"M9 6h11 M9 12h11 M9 18h11 M3 6l1.5 1.5L7 5 M3 12l1.5 1.5L7 11 M3 18l1.5 1.5L7 17", barras:"M4 20h16 M7 20v-7 M12 20V8 M17 20V4",
+    control:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z M8.5 12l2.5 2.5 4.5-5", timon:"M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z M12 2v8 M12 14v8 M2 12h8 M14 12h8",
+    ok:"M5 13l4 4L19 7", estrella:"M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8z"
+  };
+  const icono = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${trazos[n]}"/></svg>`;
+  // cada texto se escribe letra por letra y el degradado corre de la primera a la última
+  let reloj0 = 0;
+  const escribe = (frase, paso) => {
+    const total = Math.max(1, frase.replace(/ /g, "").length - 1); let k = 0;
+    const html = frase.split(" ").map(p => `<span class="tv-w">${[...p].map(c => { reloj0 += paso; return `<span class="tv-l" style="--t:${Math.round(reloj0)}ms;--k:${Math.round(k++ / total * 100)}%">${c}</span>`; }).join("")}</span>`).join(" ");
+    reloj0 += paso * 2; return html;
+  };
+  const hito = (lado, desde, hasta, titulo, resalte, texto, fichas, objetos, extra = "", color = "") => {
+    reloj0 = 100;
+    const cabeza = `<h2 aria-label="${titulo} ${resalte}"><span aria-hidden="true">${escribe(titulo, 32)}</span><em aria-hidden="true">${escribe(resalte, 32)}</em></h2>`, cuerpo = `<p>${escribe(texto, 8)}</p>`;
+    const lista = `<ul class="fichas">${fichas.map(([n, t]) => { const t0 = reloj0; return `<li style="--t:${Math.round(t0)}ms">${icono(n)}<span>${escribe(t, 11)}</span></li>`; }).join("")}</ul>`;
+    const vuelan = `<div class="micro ${lado}" data-de="${desde}" data-a="${hasta}" style="${color}" aria-hidden="true">${objetos.map((n, i) => `<i style="--i:${i}">${icono(n)}</i>`).join("")}</div>`;
+    return `<div class="hito ${lado}" data-de="${desde}" data-a="${hasta}" style="${color}">${cabeza}${cuerpo}${lista}${extra}</div>${vuelan}`;
+  };
 
   // Iceberg en volumen: varios picos de caras planas que giran y se iluminan. Base en y=0, unos 1000 de ancho.
   const dado = n => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
@@ -2026,25 +2114,28 @@ addEventListener("pointermove", e => {
   inm.insertAdjacentHTML("beforebegin", `<section id="travesia" aria-label="La travesía de tu negocio"><div class="puente">
     <svg role="img" aria-label="Un barco navega hacia un iceberg enorme">
       <g class="hielo" stroke-width="2" stroke-linejoin="round"></g>
-      <g class="mar">${ola("#7fb3c4", "lento", 12)}<g transform="translate(0 18)">${ola("#2f7189", "", 10)}</g><g class="hondura" transform="translate(0 150)">${ola("#1d4a63", "lento", 14)}</g><g class="brillos" stroke="#cdeaf2" stroke-linecap="round">${Array.from({ length:46 }, (_, i) => { const x = (i * 61.8) % 100, y = 30 + (i * 47) % 330, largo = 1.2 + (i % 4) * .7; return `<line x1="${x}%" x2="${x + largo}%" y1="${y}" y2="${y}" stroke-width="${2 + y / 160}" style="animation-delay:-${i % 9 * .6}s"/>`; }).join("")}</g></g>
+      <g class="mar">${ola("#7fb3c4", "lento", 12)}<g transform="translate(0 18)">${ola("#2f7189", "", 10)}</g><g class="hondura" transform="translate(0 150)">${ola("#1d4a63", "lento", 14)}</g><g class="brillos" stroke="#cdeaf2" stroke-linecap="round">${Array.from({ length:22 }, (_, i) => { const x = (i * 61.8) % 100, y = 30 + (i * 47) % 330, largo = 1.2 + (i % 4) * .7; return `<line x1="${x}%" x2="${x + largo}%" y1="${y}" y2="${y}" stroke-width="${2 + y / 160}" style="animation-delay:-${i % 9 * .6}s"/>`; }).join("")}</g></g>
       <g class="fauna"></g>
       <g class="estela" stroke="#dff3f8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
       <g class="nave"><g class="mece">${nave}</g></g>
+      <g class="espuma" fill="#f4fdff"></g>
     </svg>
-    ${hito("izq", -1, .17, "Bienvenidos a", "Iceberg Tech", "Imagina que este barco es tu negocio. Cada día sale a navegar: atiende, vende y avanza.")}
-    ${hito("izq", .2, .36, "Tu negocio", "va navegando.", "Con el agua tranquila, las citas en el chat, los pedidos en el cuaderno y las cuentas de memoria parecen suficientes.")}
-    ${hito("der", .39, .6, "Lo que se acerca", "es otro nivel.", "Nuevas tecnologías, automatización y sistematización. Si tu negocio no se prepara, puede chocar y fracasar.", "", "--c:#c2610a")}
-    ${hito("izq", .63, .82, "Con Iceberg Tech", "viras a tiempo.", "Sistematizamos tu negocio contigo: llevas el control, ves tus totales claros y esquivas lo que viene.", "", "--c:#1668c9")}
-    ${hito("izq", .86, 2, "Tu negocio", "sigue navegando.", "Ordenado, bajo control y listo para lo nuevo. Es más fácil cuando no lo haces solo.", `<a class="btn" target="_blank" rel="noopener" href="${wa("Hola, quiero sistematizar mi negocio.")}">Sistematizar mi negocio</a>`, "--c:#178a4c")}
+    ${hito("izq", -1, .17, "Bienvenidos a", "Iceberg Tech", "Imagina que este barco es tu negocio. Cada día sale a navegar.", [["tienda","Atiende"],["barras","Vende"],["brujula","Avanza"]], ["ancla","brujula","tienda"])}
+    ${hito("izq", .2, .36, "Tu negocio", "va navegando.", "Con el agua tranquila, parece suficiente llevarlo así:", [["chat","Citas en el chat"],["cuaderno","Pedidos en el cuaderno"],["memoria","Cuentas de memoria"]], ["chat","cuaderno","memoria"])}
+    ${hito("der", .39, .6, "Lo que se acerca", "es otro nivel.", "Si tu negocio no se prepara, puede chocar y fracasar.", [["chip","Nuevas tecnologías"],["engrane","Automatización"],["orden","Sistematización"]], ["chip","engrane","orden"], "", "--c:#b45309")}
+    ${hito("izq", .63, .82, "Con Iceberg Tech", "viras a tiempo.", "Sistematizamos tu negocio contigo.", [["control","Llevas el control"],["barras","Ves tus totales claros"],["timon","Esquivas lo que viene"]], ["timon","barras","control"], "", "--c:#1668c9")}
+    ${hito("izq", .86, 2, "Tu negocio", "sigue navegando.", "Es más fácil cuando no lo haces solo.", [["orden","Ordenado"],["control","Bajo control"],["estrella","Listo para lo nuevo"]], ["ok","estrella","barras"], `<a class="btn" target="_blank" rel="noopener" href="${wa("Hola, quiero sistematizar mi negocio.")}">Sistematizar mi negocio</a>`, "--c:#13743f")}
+    <div class="franja" aria-hidden="true"><div>${"<span>Automatiza</span><span>Sistematiza</span><span>Lleva el control</span><span>Ordena tu negocio</span>".repeat(4)}</div></div>
     <span class="rumbo">Desliza para navegar</span></div></section>`);
 
   const viaje = document.getElementById("travesia"), svg = viaje.querySelector("svg"), q = c => svg.querySelector(c);
   const hielo = q(".hielo"), marG = q(".mar"), nav = q(".nave"), estela = q(".estela");
-  const hitos = [...viaje.querySelectorAll(".hito")], rumbo = viaje.querySelector(".rumbo");
+  const hitos = [...viaje.querySelectorAll(".hito,.micro")], rumbo = viaje.querySelector(".rumbo");
   const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const entre = (a, b, p) => { const k = Math.min(1, Math.max(0, (p - a) / (b - a))); return k * k * (3 - 2 * k); };
   const mezcla = (a, b, k) => a + (b - a) * k;
-  let meta = 0, actual = 0, andando = false, giroPintado = null, rumboPintado = null;
+  let meta = 0, actual = 0, andando = false, giroPintado = null, rumboPintado = null, ancho = 0, altura = 0, antes = 0, visto = true;
+  const medir = () => { ancho = svg.clientWidth; altura = svg.clientHeight; };
 
   // a lo lejos, sobre un témpano, el oso persigue al pingüino (los mismos dibujos de la portada)
   const fauna = q(".fauna");
@@ -2058,7 +2149,7 @@ addEventListener("pointermove", e => {
   if (oso3 && pingu3) fauna.innerHTML = `<path d="M-112 0 L-86 -8 L18 -6 L46 -10 L108 -2 L96 12 L40 18 L-60 16 Z" fill="#f4fbfd"/><path d="M-112 0 L-60 16 L40 18 L96 12 L108 -2 L100 16 L42 27 L-58 25 Z" fill="#9fc6d4"/>${oso3}${pingu3}`;
 
   function pintar() {
-    const w = svg.clientWidth, h = svg.clientHeight; if (!w || !h) return;
+    const w = ancho, h = altura; if (!w || !h) return;
     const p = quieto ? .45 : actual, alto = h > w;
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     const horizonte = h * (alto ? .55 : .56), pasa = entre(.86, 1, p);
@@ -2069,7 +2160,7 @@ addEventListener("pointermove", e => {
     const hx = mezcla(w * (alto ? .8 : .75), w / 2, entre(.05, .45, p)) + w * (alto ? .34 : .22) * entre(.6, .86, p) + w * .14 * pasa;
     hielo.setAttribute("transform", `translate(${hx} ${horizonte + 8}) scale(${anHielo / 1000 * (1 + .1 * pasa)})`);
     marG.setAttribute("transform", `translate(0 ${horizonte})`);
-    const giroHielo = Math.round((-.55 + .5 * cerca + .75 * entre(.55, 1, p)) * 200) / 200;
+    const giroHielo = Math.round((-.55 + .5 * cerca + .75 * entre(.55, 1, p)) * 60) / 60;
     if (giroHielo !== giroPintado) { giroPintado = giroHielo; hielo.innerHTML = solido(giroHielo); }
     fauna.style.opacity = entre(.36, .5, p);
     fauna.setAttribute("transform", `translate(${w * (alto ? .17 : .1) - w * .02 * entre(.4, 1, p)} ${horizonte + (alto ? 30 : 46)}) scale(${(alto ? .52 : Math.min(1, w / 1400)) * (.75 + .25 * entre(.36, .9, p))})`);
@@ -2086,13 +2177,21 @@ addEventListener("pointermove", e => {
         e:mezcla(mezcla(grandeE, pegado, lejos), deLado, v) * (1 - .12 * sale)
       };
     };
-    const { x:bx, y:piso, e } = sitio(p), giro = Math.round(rumboEn(p) * 200) / 200;
+    const { x:bx, y:piso, e } = sitio(p), giro = Math.round(rumboEn(p) * 90) / 90;
     if (giro !== rumboPintado) {
       rumboPintado = giro;
       const b = barco3d(giro); q(".casco").innerHTML = b.html;
       q(".humo").setAttribute("transform", `translate(${b.humo.x} ${b.humo.y})`);
     }
     nav.setAttribute("transform", `translate(${bx} ${piso}) rotate(${-7 * timon}) scale(${e})`);
+    // salpicaduras en la proa mientras vira
+    let gotas = "";
+    if (timon > .03) for (let i = 0; i < 26; i++) {
+      const t = (i * .137 + p * 14) % 1, lado = (i % 5) / 5;
+      const gx = bx - e * 440 * Math.sin(giro) + e * (lado * 190 - 40 + t * 120), gy = piso - e * (90 * t - 130 * t * t) * (1.4 + lado) + e * 10;
+      gotas += `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="${(e * (9 - t * 6)).toFixed(1)}" opacity="${(timon * (1 - t)).toFixed(2)}"/>`;
+    }
+    q(".espuma").innerHTML = gotas;
     // la estela dibuja la maniobra: recta al acercarse y en arco al virar
     const sg = Math.sin(giro), cg = Math.cos(giro);
     const sx = bx + e * 430 * sg, sy = piso + e * (430 * cg * .13 + 12);
@@ -2101,11 +2200,12 @@ addEventListener("pointermove", e => {
     const arco = l => `M${sx + l * e * 150 * cg} ${sy - l * e * 45 * sg} Q${cx + l * e * 190} ${cy} ${fx + l * e * 420} ${fy}`;
     estela.innerHTML = `<path d="${arco(0)}" stroke-width="${e * 150}" opacity=".13"/><path d="${arco(-1)}" opacity=".8"/><path d="${arco(1)}" opacity=".8"/><path d="${arco(0)}" stroke-dasharray="14 26" opacity=".55"/>`;
   }
-  function paso() {
-    actual += (meta - actual) * .16;
+  function paso(ahora = performance.now()) {
+    const dt = antes ? Math.min(64, ahora - antes) : 16; antes = ahora;
+    actual += (meta - actual) * (1 - Math.exp(-dt / 95));
     if (Math.abs(meta - actual) < .0004) actual = meta;
     pintar();
-    if (actual !== meta) requestAnimationFrame(paso); else andando = false;
+    if (actual !== meta) requestAnimationFrame(paso); else { andando = false; antes = 0; }
   }
   function mover() {
     const c = viaje.getBoundingClientRect();
@@ -2115,9 +2215,9 @@ addEventListener("pointermove", e => {
     if (!andando && c.bottom > 0) { andando = true; requestAnimationFrame(paso); }
   }
   addEventListener("scroll", mover, { passive:true });
-  addEventListener("resize", () => { mover(); pintar(); }, { passive:true });
-  new IntersectionObserver(es => viaje.classList.toggle("fuera-vista", !es[0].isIntersecting)).observe(viaje);
-  mover(); pintar();
+  addEventListener("resize", () => { medir(); mover(); pintar(); }, { passive:true });
+  new IntersectionObserver(es => { viaje.classList.toggle("fuera-vista", !es[0].isIntersecting); }).observe(viaje);
+  medir(); mover(); pintar();
 }
 </script>
 </body>
